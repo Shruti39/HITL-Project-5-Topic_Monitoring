@@ -1,0 +1,13 @@
+# --- Course datasets (re-downloadable; SHA-256 checksums recorded in README.md) ---
+data/synergy/
+data/full/
+
+# --- Jupyter & Python artifacts ---
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Local environments (work is executed on the YourAI cluster) ---
+.venv/
+venv/

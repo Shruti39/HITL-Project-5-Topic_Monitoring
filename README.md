@@ -1,0 +1,314 @@
+# Project 5 — "Research Scout" / Continuous Topic Screening
+
+**Course:** Human in the Loop (HITL), HSBI (Hochschule Bielefeld)
+**Project folder:** `C:\Users\Admin\Desktop\Masters\HITL\Project  5 Topic Monitoring`
+
+| Status field            | Value                                                                 |
+|-------------------------|-----------------------------------------------------------------------|
+| Current phase           | **Phase Two — Awaiting user approval**                                |
+| Last completed task     | T003a (starter notebook investigation + official dataset re-verification) |
+| Current task            | User review of this README; approval of plan (see §G)                 |
+| Files changed this session | Updated `README.md` only. `baseline.ipynb` (new course artifact, arrived 2026-11-03) inspected, NOT modified. |
+| Tests executed          | None (documentation-only phase; verification checks in §I)            |
+| Outstanding errors      | 2 of 3 Ilias course links return HTTP 403 (login required)            |
+| Exact next action       | Wait for user approval → then execute T005 (project setup)            |
+
+> ⚠️ No implementation code has been written or modified. All existing files (including the new `baseline.ipynb`) are preserved as-is.
+>
+> **Session note (2026-11-03):** A new course artifact, `baseline.ipynb` (starter notebook with task instructions and run baseline), appeared in the project folder on 2026-11-03 13:52 — *after* the previous session (2026-10-17). It contains information that refines the plan: the **official course dataset is a 600-row sciebo-distributed subset** of the full 2,019-row Nagtegaal_2019 file, and the course mandates a **3-way (train/val/test) split** with test reserved for final evaluation. All details and the reconciliation are in §B.4, §C, §D, §I.
+
+---
+
+## A. Project Overview
+
+**Objective (per project brief `Project5-Research_Scout.pdf`):**
+Develop a **human-assisted "living" literature review system** that learns from historical title/abstract (T/A) screening decisions and helps researchers identify which **newly published** papers are most likely to be relevant — i.e., a *topic monitor*.
+
+- The goal is **not** to replace the researcher's final judgment, but to reduce ongoing screening effort while maintaining **high recall** of relevant studies.
+- The project explicitly focuses on the **historical title/abstract screening stage** (not final full-text inclusion). Screening decisions are *not* objective universal labels — this subjectivity is a core part of the HITL study.
+- The ML task is deliberately modest (TF-IDF + class-weighted logistic regression baseline) so that the semester focuses on the **impact of humans in the ML lifecycle**, not on best-possible model accuracy.
+
+**Course framing (from the new starter notebook `baseline.ipynb`, see §B.4):**
+The course frames the work as an **evidence-driven model development cycle** on a provided baseline: (1.1) explore the dataset → (1.2) evaluate the baseline with justified metrics (overall + class-wise, consequences of FP/FN) → (1.3) analyze errors and diagnose limitations (misclassified examples, patterns, evidence vs. hypothesis) → (1.4) investigate improvements (literature-grounded; implement and compare against the baseline under a *consistent* evaluation setup) → (1.5) document findings. **Validation set is for model development; the test set is reserved for final evaluation.**
+
+**Main questions the project must answer (the six HITL perspectives from the brief):**
+1. **Learning from limited labels** — Which paper should the researcher screen next?
+2. **Active screening** — Can uncertainty or diversity reduce the number of papers that must be reviewed?
+3. **Annotation quality** — Where do reviewers disagree about relevance?
+4. **Transparency** — Why does the model think a paper is relevant?
+5. **Human–AI allocation** — Which papers can be deprioritized confidently and which require human review?
+6. **System evaluation** — How much screening work can be saved without missing too many relevant papers?
+
+**Current state of the project:**
+- Four files exist in the project folder: 3 reference PDFs (brief + 2 reference papers), the course **starter notebook `baseline.ipynb`** (new, 2026-11-03), and this README. No `src/` modules, no data, no report yet.
+- The **official course dataset (600-row sciebo subset)** has been downloaded to a temp location and **verified field-by-field** against the brief's full dataset (see §I). It is **not yet copied into the project folder**.
+- The course starter's baseline results (val accuracy 0.875, val macro F1 0.7875) are **recorded in the notebook's outputs but not yet re-executed/validated** by us.
+- 1 of 3 Ilias course links is accessible (the *Interpretable Machine Learning* book); 2 are behind Ilias login (HTTP 403). `baseline.ipynb` may be the content of one of those blocked links (Q7).
+
+---
+
+## B. Course Material Review
+
+### B.1 Resource 1 — `ref_id=1745320`
+- **URL:** `https://www.hsbi.de/elearning/ilias.php?baseClass=ilLinkResourceHandlerGUI&ref_id=1745320&cmd=calldirectlink`
+- **Access status:** ✅ **Successfully accessed.** The direct link resolves to the online book site **"Interpretable Machine Learning — A Guide for Making Black Box Models Explainable"** by Christoph Molnar (3rd edition; CC BY-NC-SA 4.0; source on GitHub `christophM/interpretable-ml-book`).
+- **Factual summary of accessible content:** A comprehensive practitioner guide to interpreting ML models, organized as: (1) interpretable models (linear/logistic regression, GLM/GAM, decision trees, decision rules, RuleFit); (2) local model-agnostic methods (ceteris paribus, ICE, **LIME**, counterfactuals, anchors, **Shapley values / SHAP**); (3) global model-agnostic methods (PDP, ALE, feature interactions, functional decomposition, **permutation feature importance**, LOFO, surrogate models, prototypes); (4) neural-network interpretation (learned features, saliency maps, concept detection, adversarial examples, influential instances); (5) evaluation of interpretability methods.
+- **Requirements relevant to this project:** This resource directly supports HITL perspective #4 (**Transparency**). For our baseline (linear/logistic regression), the natural tools from this book are: model-intrinsic feature coefficients, **SHAP values** for individual paper explanations, and permutation feature importance for global explanations.
+- **Important concepts:** model-agnostic vs. model-intrinsic interpretability; local vs. global explanations; Shapley-value axioms; evaluation of explanations.
+- **Missing information / open questions:** none for this resource (public book).
+
+### B.2 Resource 2 — `ref_id=1745316`
+- **URL:** `https://www.hsbi.de/elearning/ilias.php?baseClass=ilLinkResourceHandlerGUI&ref_id=1745316&cmd=calldirectlink`
+- **Access status:** ❌ **NOT accessible** — HTTP 403 on repeated attempts (2026-10-17). Ilias login required. No bypass attempted, per project rules.
+- **Content:** Unknown — *possibly* the source of the starter notebook now in the folder (see Q7).
+- **Missing information:** **Need the user to confirm** whether this (or the other link) provided `baseline.ipynb`, and to provide any remaining content (e.g., grading rubric, deadlines).
+
+### B.3 Resource 3 — `ref_id=1745310`
+- **URL:** `https://www.hsbi.de/elearning/ilias.php?baseClass=ilLinkResourceHandlerGUI&ref_id=1745310&cmd=calldirectlink`
+- **Access status:** ❌ **NOT accessible** — HTTP 403 on repeated attempts (2026-10-17). Ilias login required.
+- **Content:** Unknown — same as B.2.
+- **Missing information:** Same as B.2.
+
+### B.4 NEW course artifact (discovered 2026-11-03): `baseline.ipynb` + sciebo dataset
+Not one of the three Ilias links per se, but course material that arrived in the folder after the previous session (file created 2026-11-03 13:52). **Full analysis in §C (row 4). Key facts (all verified, see §I):**
+
+- **What it is:** The course's **starter notebook** for Project 5 ("Topic screening"). Contains (a) task instructions §1.1–1.5 (evidence-driven model development cycle), (b) starter code: load dataset → 3-way stratified split (60/20/20, SEED=42 → 360/120/120) → TF-IDF (1–2 grams, min_df=2, max_features=20,000, sublinear_tf) + `LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42)` → accuracy & macro F1 on validation, (c) recorded run outputs, (d) an empty "Your experiments" section.
+- **Recorded starter results (course kernel "NLP Course" / env `nlp-course`, Python 3.10.19):** dataset shape (600, 6); splits 360/120/120; 12,589 TF-IDF features; **val accuracy 0.875; val macro F1 0.7875**. *These outputs were produced in the course environment and have NOT been re-executed by us yet.*
+- **Official dataset distribution:** sciebo public link `https://hsbi.sciebo.de/s/agEfPKycnsM6N69` containing exactly one file, `Nagtegaal_2019.csv` (**600 rows**). Starter's offline download command: `python scripts/download_sciebo.py "https://hsbi.sciebo.de/s/agEfPKycnsM6N69" "data/synergy/"` (for environments without internet, e.g., the YourAI cluster). The `download_sciebo.py` script is **not** in our folder.
+- **Evaluation discipline mandated by the course:** "Use the validation set for model development and comparisons. Keep the test set reserved for final evaluation."
+- **Template artifacts in the provided file (NOT requirements — do not act on them):** the intro/§2.2 markdown mentions "potentially toxic comments" / "comments" (copy-paste leftovers from a different project's template); §2.1 header names the script `download_dataset.py` while the code block names it `download_sciebo.py`.
+- **Relationship to the brief:** the brief only references the *full* GitHub dataset URL and says "around 2,000" papers. The sciebo link, the 600-row subset, the starter notebook, and the split discipline are **not in the brief** — they come from this newer course material. The 600-row file is a **verified strict subset** of the full file (§I), preserving the ~19% positive rate.
+
+---
+
+## C. Existing File Analysis
+
+| # | File path | Type / purpose | Important contents | Status | Dependencies / relations | Issues & recommended next steps |
+|---|-----------|----------------|--------------------|--------|--------------------------|---------------------------------|
+| 1 | `Project5-Research_Scout.pdf` (86 KB, 3 pp.) | Project brief (official task description) | Problem statement ("Continuous Topic Screening"); baseline description (~2,000 papers, ~19% passed T/A screening, nudges for healthcare professionals); ML task (binary relevance from title+abstract); baseline = TF-IDF + class-weighted logistic regression; five human-in-loop interaction modes; the six expected HITL tasks; dataset links (full Nagtegaal_2019 GitHub URL, ASReview Synergy datasets, Open Alex, IEEE Xplore); note that T/A screening ≠ final inclusion; optional "topic monitor" variant subject to lecturer approval | Read in full (previous session 2026-10-17); references section re-checked this session (2026-11-03) | Authoritative source for the confirmed requirements in §D.1 | Brief says "around 2,000" papers; the course starter uses a 600-row subset (see B.4). Documented inconsistency; resolution in D.1-R3. Keep as-is. |
+| 2 | `An open source machine learning framework for efficient and transparent systematic reviews.pdf` (1.3 MB, 9 pp.) | Reference paper: **van de Schoot et al. (2021), Nature Machine Intelligence** — introduces **ASReview**, an open-source active-learning framework for T/A screening | Defines *researcher-in-the-loop* (RiTL) with three properties: (1) the output is a *selection of records*, not a trained model; (2) all selected relevant records are seen by a human; (3) reproducible workflow + full transparency. Catalogs classifiers, feature-extraction, query strategies (uncertainty-, certainty-, random-, mixed-sampling) and balance strategies. Defines the key evaluation metrics: **WSS@95% / WSS@100%** and **RRF@10%**. Shows ~83% average WSS@95% across 4 datasets. ASReview has oracle / simulation / exploration modes | Read in full (previous session; text verified) | Provides the **evaluation framework** (WSS, RRF) and **active-learning design space**; ASReview can optionally serve as a comparison tool (T015) | No issues. Keep as-is. |
+| 3 | `CrisisMMD_ Multimodal Twitter Datasets from Natural Disasters.pdf` (2.8 MB, 9 pp.) | Reference paper: **Alam, Öfli & Imran (2018), ICWSM** — the **CrisisMMD** dataset (16,097 annotated tweets + 18,126 images from 7 natural disasters in 2017) | Three annotation tasks (informative vs. not; seven humanitarian categories; damage severity); crowdsourced annotation with quality control and inter-annotator agreement | Read in full (previous session; text verified) | Listed in the brief under *"Interesting alternatives to 'Paper monitoring'"* — the alternative "crisis monitoring" variant requiring **lecturer approval** | Only needed if we switch variants (A2). Dataset not in folder. |
+| 4 | `baseline.ipynb` (13.7 KB; created 2026-11-03 13:52; kernel "NLP Course" / `nlp-course`, Python 3.10.19) | **Course starter notebook** (new artifact; see §B.4) | Task instructions 1.1–1.5 (explore → evaluate → error analysis → improvements → document); starter code: `pd.read_csv("../../data/synergy/Nagtegaal_2019.csv")`, 3-way stratified split (360/120/120, SEED=42), TF-IDF (1–2g, min_df=2, max_feat=20k, sublinear) → 12,589 features, `LogisticRegression(class_weight="balanced", max_iter=1000, rs=42)`; **recorded outputs: val accuracy 0.875, val macro F1 0.7875**; empty "Your experiments" section; template leftovers ("toxic comments", `download_dataset.py` vs `download_sciebo.py`) | Inspected in full this session; **not executed, not modified** by us | Source of the official evaluation discipline (val vs. test), the official dataset location (`data/synergy/Nagtegaal_2019.csv` via sciebo), and the baseline protocol to reproduce (T007) | (a) Data path `../../data/synergy/…` does not resolve in our folder → needs the documented one-line path adaptation (A7). (b) "Toxic comments" wording is a template artifact → ignore for requirements. (c) Starter outputs must be reproduced before extending (T007 gate). (d) `scripts/download_sciebo.py` referenced but absent. |
+
+**Plain-language understanding of the project as a whole:**
+A systematic review on *nudges aimed at healthcare professionals* was previously screened by humans: ~2,000 candidate papers at the title/abstract stage, ~19% kept. The course gives us a 600-paper subset of that screening history and a working TF-IDF + logistic-regression baseline (val accuracy 0.875, macro F1 0.7875). Our job is to **work together with this model as a human researcher would**: understand the data, evaluate the baseline rigorously (with the course's train/val/test discipline), diagnose where and why it errs, improve it with evidence (literature-grounded), and study the HITL lifecycle — choosing which papers to screen next (active learning), trusting (or not) model rankings (allocation), understanding *why* the model flags papers (transparency/SHAP), adding our own annotations to study disagreement, measuring work saved at acceptable recall (WSS), and applying the model to newly published papers (living update via Open Alex / IEEE Xplore). The end product is a small, transparent, reproducible pipeline + a written report demonstrating the HITL lifecycle — not a state-of-the-art model.
+
+**Verified dataset facts (both files; full details in §I):**
+- **Official course file (sciebo, 600 rows):** SHA-256 `9f4b4f6b…b0697b02`; 116/600 = **19.3%** pass `label_abstract_screening`; 34/600 = 5.7% `label_included`; **0 duplicates**; 54 empty abstracts; 600 unique record_ids (range 1–2018); titles consistent with "nudges for healthcare professionals".
+- **Full file (brief's GitHub URL, 2,019 rows):** SHA-256 `abfbdb97…cd200f`; 392/2,019 = 19.4% pass T/A; 101/2,019 = 5.0% final inclusion; 11 duplicates; 169 empty abstracts; **no date column** (so a chronological "living" split of either file is impossible — new papers must come from an external query, consistent with the brief).
+- The 600-row file is a **strict subset** of the 2,019-row file (every record_id present, **zero field-level mismatches** across title/abstract/both labels/duplicate flag).
+- Both files currently live in the approved temp location `D:\Temp\opencode\` only; **neither is in the project folder yet**.
+
+**Other environment facts (re-verified this session):**
+- The "git repo" around this folder is the user's home directory with **zero commits** — the project has no version control yet.
+- The previous session's temp verification artifacts were cleaned up; `D:\Temp\opencode` now holds unrelated work from another project — **out of scope, do not touch**.
+
+---
+
+## D. Requirements
+
+### D.1 Confirmed requirements
+| ID | Requirement | Source | How it will be verified |
+|----|-------------|--------|-------------------------|
+| R1 | Binary relevance prediction from title + abstract (T/A screening stage) | Brief + starter (`label_abstract_screening` as target) | Model predicts relevant/not-relevant; evaluated against `label_abstract_screening` |
+| R2 | Baseline = TF-IDF + **class-weighted** logistic regression | Brief + starter (exact hyperparameters given) | Code reproduces the starter protocol; metrics recorded |
+| R3 | Primary dataset = the **course-provided 600-row sciebo file** (Nagtegaal_2019 subset; 19.3% positive). The brief's "around 2,000" refers to the full file, of which the course file is a verified subset | **Course starter (authoritative for the working dataset)** + brief | File copied to `data/synergy/Nagtegaal_2019.csv`; SHA-256 must equal `9f4b4f6b09ede8a2e3290ba9bef3ec7a606da7d7db487de32b2ba7dfb0697b02`; 600 rows, 116 positives |
+| R4 | Model may be improved/replaced, but the point is the **HITL lifecycle** + evidence-driven development, not best accuracy | Brief + starter §1.4 | Report narrative covers the six HITL perspectives; every model change justified with evidence |
+| R5 | Human interaction modes to support/study: include/exclude/unsure, confidence, exclusion reasons, disagreement resolution, reviewing system-selected papers | Brief | Implemented in the annotation workflow (T010) and/or discussed with evidence per mode |
+| R6 | Six HITL perspectives must be addressed (limited labels, active screening, annotation quality, transparency, human–AI allocation, system evaluation) | Brief | One dedicated experiment/notebook section + result per perspective; report section per perspective |
+| R7 | High recall must be maintained while reducing screening effort | Brief + van de Schoot et al. | WSS@95% / WSS@100% and recall-at-effort curves reported (metric definitions from van de Schoot et al. 2021) |
+| R8 | Focus on T/A screening, **not** final inclusion | Brief + starter (target column stated) | Target label = `label_abstract_screening`; documented |
+| R9 | Own human annotations on a small subset, compared with existing labels | Brief | Annotation task executed; agreement (e.g., Cohen's κ) vs. historical labels and (if 2+ annotators) between annotators |
+| R10 | Living update: consider query results from Open Alex and/or IEEE Xplore | Brief | Documented query; results ranked by the trained model; top candidates presented for human review |
+| R11 | **Evaluation discipline:** 3-way stratified split (60/20/20, SEED=42 → 360/120/120); **validation for all development/comparisons; test set reserved for final evaluation only** | **Course starter (mandated)** | Split code matches starter exactly; test set touched only in the final evaluation step; documented per experiment |
+| R12 | **Reproduce the provided baseline** before extending it (starter: val accuracy 0.875, val macro F1 0.7875, 12,589 features) | **Course starter (recorded outputs)** | Our run of the starter protocol on the 600-row file matches the recorded outputs (same protocol/data; investigate any discrepancy before proceeding) |
+
+### D.2 Reasonable assumptions (require user approval — see §G)
+| ID | Assumption | Verification |
+|----|------------|--------------|
+| ~~A1~~ | *(Now CONFIRMED by course material: Nagtegaal_2019, official 600-row sciebo file — see R3/B.4/§I. No approval needed.)* | ✅ Verified 2026-11-03 |
+| A2 | Pursue the **primary variant** (systematic review / nudges), **not** the CrisisMMD "crisis monitoring" alternative (alternative explicitly requires lecturer approval) | User confirmation (and/or lecturer) |
+| A3 | Tech stack: **Python 3 + scikit-learn** (TF-IDF, LogisticRegression), **shap** (transparency), **pandas/matplotlib** (data & plots); OpenAlex **API** (free, no key needed for basic use) for the living update. Environment per Q8 (course `nlp-course` env on YourAI cluster vs. local) | User confirmation; `requirements.txt` |
+| A4 | Evaluation design (updated): **course 3-way split (R11/R12) for the final model**; standard metrics on val + one final test report; **active-learning simulation (T009) is a separate simulation analysis on the full 600-row labeled set** (historical labels as proxy human screener, per ASReview's simulation approach) and is documented as such — it does not select the final model; comparison vs. random screening order | User confirmation |
+| A5 | Deliverable = reproducible repo (notebooks + scripts) + written report; report format per course (TBC — possibly in the inaccessible Ilias resources) | User confirmation / Ilias content |
+| A6 | Initialize a dedicated **git repository in the project folder** (the surrounding "repo" is the uncommitted home directory) | User confirmation |
+| A7 | **Layout & starter adaptation:** keep `baseline.ipynb` at the project root; place the dataset at `data/synergy/Nagtegaal_2019.csv`; make **one documented path edit** in the starter (`../../data/synergy/…` → `data/synergy/…`) so it runs from our folder — all other cells untouched. (Alternative if the course expects its own repo layout on the YourAI cluster: tell me and we adapt.) | User confirmation |
+
+### D.3 Open questions that block (or defer) implementation
+| ID | Question | Blocks what | Who answers |
+|----|----------|-------------|-------------|
+| Q1 | What is in the two inaccessible Ilias resources (ref_id 1745316, 1745310)? May contain grading rubric, deadlines, or additional requirements. **Possibly partially resolved:** `baseline.ipynb` may be the content of one of them (see Q7). | Final confirmation of A5; possible new requirements | **User** |
+| Q2 | How exactly is the human-annotation subtask administered (platform, subset size, second annotator, timing)? | T010 design (can start on a self-chosen subset in the meantime) | User / course |
+| Q3 | Is an Open Alex API key expected, or is unauthenticated access acceptable? Is IEEE Xplore actually required or optional ("or")? | T013 (living update) | User / lecturer |
+| Q4 | Should we use **ASReview itself** as a comparison baseline (simulation mode), or implement everything from scratch? (From-scratch is the default plan.) | Optional extra task T015 | User |
+| Q5 | Deliverable details: report length/format, presentation, individual vs. group work, deadline? | Final documentation task | User (probably in Q1 content) |
+| Q6 | Handling of the **54 empty-abstract records** in the course file (dedup is now moot: the course file has 0 duplicates). Default proposal: concatenate title + (possibly empty) abstract; model must handle title-only records. | T006 data preparation | User |
+| Q7 | **Where did `baseline.ipynb` come from?** Was it downloaded from Ilias ref_id 1745316 or 1745310 (or another source)? If yes — is the *other* link's content still missing/needed? | Whether Q1 is fully or only partially resolved | **User** |
+| Q8 | **Work environment:** will the project run on the **YourAI cluster** with the course `nlp-course` conda env (Python 3.10.19, as indicated by the starter's kernel metadata), or in a **local** Python environment? (Affects `requirements.txt`, where to execute, and how the starter's offline-download note applies.) | T005/T007 setup details | User |
+
+---
+
+## E. Proposed Architecture
+
+> **Not created yet** — Phase One is documentation only. Files below are proposed for approval (T004).
+
+**Decision: combination of Python modules + Jupyter notebooks.**
+Justification: the course centers on *interactive exploration, error analysis, and explanation* (HITL perspectives, plots, case studies) → notebooks carry the narrative (and the starter notebook itself is the entry point). But the active-learning loop, metrics (WSS/RRF), and evaluation must be **repeatable and verifiable** → core logic lives in importable Python modules so results are reproducible and testable, while notebooks stay thin (import from `src/`).
+
+```
+Project  5 Topic Monitoring/
+├── README.md                    # this file: plan, decisions, status, resume instructions
+├── requirements.txt             # dependencies (scikit-learn, shap, pandas, matplotlib, requests)
+├── .gitignore                   # data/, .ipynb_checkpoints/, venv, etc.
+├── baseline.ipynb               # course starter (path edit per A7; then extended in §"Your experiments"
+│                                #   or referenced by the numbered notebooks — decided at T004/T005)
+├── data/
+│   ├── synergy/
+│   │   └── Nagtegaal_2019.csv   # official course dataset (sciebo, 600 rows; SHA-256 per R3)
+│   ├── full/                    # OPTIONAL: full 2,019-row file for extra analysis (T009 sim, robustness)
+│   ├── new_papers/              # Open Alex / IEEE Xplore query results (living update)
+│   └── annotations/             # our own human annotations (CSV/JSON) + agreement results
+├── src/
+│   ├── data.py                  # load, clean (empty-abstract handling), the mandated 3-way split
+│   ├── model.py                 # TF-IDF + class-weighted logistic regression baseline (exact starter protocol)
+│   ├── active_learning.py       # screening loop + query strategies: uncertainty, certainty, random, mixed
+│   ├── evaluate.py              # WSS@95/100, RRF@10%, recall-at-effort, precision/recall, vs. random
+│   ├── explain.py               # SHAP / coefficient-based local + global explanations
+│   └── allocate.py              # human–AI allocation: confidence thresholds, auto-exclude policy
+├── notebooks/
+│   ├── 01_data_exploration.ipynb      # starter task 1.1: EDA (balance, empty abstracts, text stats)
+│   ├── 02_baseline_evaluation.ipynb   # starter tasks 1.2–1.3: reproduction gate (R12), class-wise metrics,
+│   │                                  #   confusion matrix, ROC-AUC, error analysis / misclassified examples
+│   ├── 03_improvements.ipynb          # starter task 1.4: literature-grounded improvements vs. baseline,
+│   │                                  #   consistent eval setup; final test-set report at the very end
+│   ├── 04_active_screening.ipynb      # HITL 1/2: which-to-screen-next; uncertainty vs. diversity vs. random (simulation)
+│   ├── 05_transparency.ipynb          # HITL 4: SHAP explanations, per-paper and global; FP/FN case studies
+│   ├── 06_allocation.ipynb            # HITL 5: confidence-threshold trade-offs (work saved vs. recall)
+│   ├── 07_annotation_quality.ipynb    # HITL 3: our annotations vs. historical labels, agreement stats
+│   ├── 08_living_update.ipynb         # R10: Open Alex query → rank new papers → human review list
+│   └── 09_system_evaluation.ipynb     # HITL 6: WSS/RRF summary, final trade-off discussion
+└── report/
+    └── (final written report, format TBC — Q5; covers starter task 1.5 documentation)
+```
+
+**Responsibilities (one line each):**
+- `baseline.ipynb` — the course's provided starting point; runs unchanged (apart from the one path edit, A7); its recorded outputs are our **reproduction gate** (R12).
+- `src/data.py` — single source of truth for dataset loading/cleaning and the **mandated 3-way split** (R11); no other module reads raw CSV.
+- `src/model.py` — builds the baseline with the **exact starter protocol** (R2/R12); swappable (per R4) without touching callers.
+- `src/active_learning.py` — simulates the human screening loop using historical labels as the "human"; query strategies per van de Schoot et al. (2021). Simulation analysis only (A4) — does not select the final model.
+- `src/evaluate.py` — all metric definitions (WSS@r, RRF@10%, class-wise metrics) implemented once; notebooks only plot.
+- `src/explain.py` — per-paper SHAP explanations + global importance; outputs JSON/CSV for report use.
+- `src/allocate.py` — given predicted probabilities, computes how much work can be skipped at each recall floor.
+- Numbered notebooks — one section per experiment, aligned to starter tasks 1.1–1.5 and the six HITL perspectives; import from `src/`; re-runnable top-to-bottom.
+
+---
+
+## F. Actionable Development Plan
+
+- [x] **T001 — Inspect the existing project files.**
+  *Deps: — · Output: §C file analysis + plain-language summary · Acceptance: all files listed, typed, and related · Evidence: three PDFs read in full (2026-10-17); **updated 2026-11-03: `baseline.ipynb` inspected in full (4th file), typed as course starter, related.**
+- [x] **T002 — Access and summarize the three course resources.**
+  *Deps: — · Output: §B · Acceptance: each resource recorded with access status, factual summary, relevant requirements · Evidence: 1745320 accessed (Interpretable ML book); 1745316 & 1745310 → HTTP 403 (login), recorded as Q1. **Note: "complete" only for accessible content; Q7 asks whether `baseline.ipynb` came from one of them.**
+- [x] **T003 — Verify the brief-referenced (full) dataset against the brief.**
+  *Deps: T001 · Output: dataset facts in §C + §I · Acceptance: record count ≈ 2,000, positive rate ≈ 19%, columns understood, download reproducible · Evidence: full file 2,019 rows; 392/2,019 = 19.4%; re-downloaded 2026-11-03 (3,638,285 bytes, SHA-256 `abfbdb97…`), edge cases documented.*
+- [x] **T003a — Investigate the new starter notebook; verify the official course dataset (sciebo).**
+  *Deps: T001 · Output: §B.4, §C row 4, updated §D · Acceptance: starter content summarized; official dataset downloaded, checksummed, and related to the full file · Evidence: `baseline.ipynb` read in full (created 2026-11-03 13:52); sciebo link public, single CSV, 1,094,242 bytes, SHA-256 `9f4b4f6b09ede8a2e3290ba9bef3ec7a606da7d7db487de32b2ba7dfb0697b02`; 600 rows; 116/600 = 19.3% T/A positives; 34/600 = 5.7% final inclusion; 0 duplicates; 54 empty abstracts; 600 unique record_ids; **strict subset of the full file with zero field-level mismatches**; starter recorded outputs (360/120/120, 12,589 features, val acc 0.875, val macro F1 0.7875) recorded as *not yet re-executed*.*
+- [ ] **T004 — Get user approval:** A2 (variant), A3 (stack + environment per Q8), A4 (evaluation design), A5 (deliverable), A6 (git init), A7 (layout + one-line starter path adaptation), task order. *(A1 no longer needs approval — confirmed by course material.)*
+  *Deps: T001–T003a · Output: decisions recorded in §G · Acceptance: explicit user approval (or documented changes)*
+- [ ] **T005 — Project setup.**
+  *Deps: T004 · Output: folder structure per §E; dataset copied to `data/synergy/Nagtegaal_2019.csv` (SHA-256 must equal `9f4b4f6b…`); one documented path edit in `baseline.ipynb` (A7); `requirements.txt`; `.gitignore`; git init + first commit · Acceptance: structure exists; checksum matches; starter loads data from its new path (load cell only); repo initialized*
+- [ ] **T006 — Data module + exploration notebook (starter task 1.1).**
+  *Deps: T005 · Output: `src/data.py` (incl. mandated split); `notebooks/01_data_exploration.ipynb` (class balance, 54 empty abstracts, 0 duplicates, text length distributions, sample records) · Acceptance: notebook runs end-to-end; findings documented; empty-abstract handling per Q6 decision*
+- [ ] **T007 — Reproduce + evaluate the baseline (starter tasks 1.2–1.3).**
+  *Deps: T006 · Output: `src/model.py`; `notebooks/02_baseline_evaluation.ipynb`; **reproduction gate first: starter protocol → val accuracy ≈0.875, val macro F1 ≈0.7875, 12,589 features (R12);** then extension: precision/recall/F1 per class, confusion matrix, ROC-AUC, misclassified-example analysis with patterns (evidence vs. hypothesis) · Acceptance: gate numbers reproduced (discrepancy investigated before proceeding); extension runs on val only; test set untouched*
+- [ ] **T008 — Evaluation framework (WSS, RRF@10, vs. random).**
+  *Deps: T007 · Output: `src/evaluate.py`; recall-at-effort + WSS curves vs. random screening · Acceptance: WSS@95% and WSS@100% computed for baseline and random; curves plotted*
+- [ ] **T009 — Active screening loop (HITL 1/2; simulation analysis, A4).**
+  *Deps: T008 · Output: `src/active_learning.py`; `notebooks/04_active_screening.ipynb`; query strategies: uncertainty / certainty / random / mixed; effort-vs-recall comparison · Acceptance: loop simulated with historical labels as proxy human on the full 600-row set (documented as simulation, not model selection); at least 3 strategies compared; effect of starting labels (1, 5, 10) shown*
+- [ ] **T010 — Human annotation subtask + annotation quality (HITL 3).**
+  *Deps: T007 (model to compare against); course annotation opportunity (Q2) · Output: `data/annotations/`; `notebooks/07_annotation_quality.ipynb`; agreement stats (Cohen's κ vs. historical labels; between annotators if available) · Acceptance: a defined subset annotated by us; disagreements catalogued with reasons (per R5); comparison with existing labels reported*
+- [ ] **T011 — Transparency (HITL 4: why does the model think a paper is relevant?).**
+  *Deps: T007 · Output: `src/explain.py`; `notebooks/05_transparency.ipynb`; per-paper SHAP explanations + global importance; case studies of true/false positives · Acceptance: explanations for at least ~10 concrete papers; at least one false positive dissected*
+- [ ] **T012 — Human–AI allocation (HITL 5: what can be deprioritized?).**
+  *Deps: T008 · Output: `src/allocate.py`; `notebooks/06_allocation.ipynb`; auto-exclude threshold analysis (work saved vs. recall lost) · Acceptance: threshold table + curve; recommended operating point stated*
+- [ ] **T013 — Living update via Open Alex (and/or IEEE Xplore) (R10).**
+  *Deps: T007; Q3 answered · Output: `data/new_papers/`; `notebooks/08_living_update.ipynb`; ranked list of new candidate papers + "review these N first" recommendation · Acceptance: query documented (reproducible); model ranks new papers; top list presented*
+- [ ] **T014 — System evaluation & final report (HITL 6 + starter task 1.5).**
+  *Deps: T008–T013 · Output: `notebooks/09_system_evaluation.ipynb`; **single final test-set evaluation of the final model**; `report/` final report answering all six HITL questions + documentation of the evidence-driven cycle; README updated · Acceptance: each of the six perspectives has a documented result; test set used exactly once; full reproducible run instructions verified from a clean state*
+
+*(Optional, only if Q4 answers yes: T015 — compare against ASReview simulation mode on the same dataset.)*
+
+---
+
+## G. Decisions and Questions
+
+### G.1 Decisions confirmed (user or course material)
+- **A1 — Dataset = Nagtegaal_2019, official 600-row sciebo file** — confirmed by the course's own starter material (2026-11-03, §B.4/§I). No longer an assumption.
+- *(No user decisions yet — awaiting review of this README.)*
+
+### G.2 Decisions requiring user approval
+1. **A2 — Variant:** primary "systematic review / nudges" variant (CrisisMMD alternative only with lecturer approval).
+2. **A3 — Stack:** Python 3 + scikit-learn + shap + pandas/matplotlib; OpenAlex API for the living update. **Environment per Q8** (course `nlp-course` env on YourAI cluster vs. local).
+3. **A4 — Evaluation design (updated):** course 3-way split for the final model (val for development, test reserved); AL simulation as separate analysis on the full 600-row set; WSS@95/100 & RRF@10 vs. random.
+4. **A5 — Deliverable:** reproducible repo + report (format TBC via Q1/Q5).
+5. **A6 — Version control:** `git init` inside the project folder.
+6. **A7 — Layout & starter adaptation:** dataset at `data/synergy/Nagtegaal_2019.csv`; one documented path edit in `baseline.ipynb` (`../../data/synergy/…` → `data/synergy/…`); starter otherwise untouched. (Or adopt the course/cluster layout if required — tell me.)
+7. **Task order** as listed in §F (in particular: annotation subtask T010 and living update T013 may move earlier if the course timeline requires).
+
+### G.3 Information the user needs to provide
+- **Q1/Q7:** Where did `baseline.ipynb` come from (which Ilias link or other source)? Is the other blocked link's content (rubric, deadlines, extra requirements) still needed?
+- **Q2:** details of the course's human-annotation subtask (platform, subset, timing, second annotator?).
+- **Q3:** Open Alex access expectations (API key?) and whether IEEE Xplore is required or optional.
+- **Q5:** deliverable format, deadlines, individual vs. group.
+- **Q6:** preferences on empty-abstract (54 records) handling — proposed default: title + possibly-empty abstract concatenated; title-only records tolerated.
+- **Q8:** work environment — YourAI cluster (`nlp-course` conda env) vs. local Python.
+
+### G.4 Risks, dependencies, limitations
+- **Blocked course resources (Q1):** may contain additional/contradicting requirements — plan may need revision once content is known (partially mitigated: starter notebook already arrived and is now the most concrete course instruction we have).
+- **Template artifacts in the starter notebook** ("toxic comments", script-name mismatch): ignored as requirements, but must not be "fixed" silently or copied into our deliverable narrative.
+- **No publication dates in either dataset file:** the "living" aspect cannot be evaluated on the files alone; it depends on external queries (Open Alex/IEEE) and their stability. (Mitigation: document query + results snapshot in `data/new_papers/`.)
+- **Small dataset (600 records):** model headroom is limited (by design per the brief); overfitting risk with any complex model → baseline stays simple per R2/R4. A 120-record test set has wide confidence intervals → report uncertainty (e.g., bootstrap) where relevant.
+- **Label subjectivity:** historical T/A labels are one reviewer cohort's judgments; our annotations may legitimately disagree — this is expected and is itself an analysis object (R9), not an error to eliminate.
+- **Starter outputs not yet re-executed by us:** the 0.875/0.7875 numbers are *recorded* course outputs; our reproduction (T007 gate) is the first local validation.
+- **Environment:** no Python environment/venv exists for the project yet; `pip` installs are **not performed before approval** (per project rules).
+
+---
+
+## H. Instructions for the Next Session
+
+Whenever a new session starts (context lost, model restarted), follow **exactly** this procedure:
+
+1. **Read this README.md first** (it is the source of truth for plan, decisions, and task history).
+2. **Inspect the current directory** and relevant files (list contents; open key files; check timestamps).
+3. **Compare actual files against the documented state** (e.g., does `data/synergy/Nagtegaal_2019.csv` exist yet? Has `baseline.ipynb` been modified? Which notebooks/scripts exist?).
+4. **Revalidate completed tasks where practical** — never trust a checkbox without checking the artifact (run the notebook, diff the file, recompute the checksum against R3's SHA-256).
+5. **Reconcile discrepancies** between this README and the actual files: investigate first; do not blindly overwrite either side.
+6. **Update this README** with any new verified information (status table at top, §G decisions, §F task statuses).
+7. **Identify the earliest unfinished task** in §F whose prerequisites (dependency tasks) are satisfied.
+8. **Check authorization:** implementation tasks (T005 onward) require explicit user approval of the plan (T004). "Update the README" / "inspect more" ≠ approval to implement.
+9. **Continue only within granted permissions** (no installs, no destructive ops, no dataset/model work without approval).
+10. **Report:** what was verified, what changed, what remains, and the single next action.
+
+Never reset the checklist because a new session started. If this README is missing, reconstruct state from the files before proceeding. If the project directory is not writable, state the limitation and provide proposed content instead of claiming it was saved.
+
+---
+
+## I. Verification Log (Phase One evidence)
+
+| Check | Method | Result |
+|-------|--------|--------|
+| Directory listing (2026-10-17) | `Get-ChildItem -Force` | 3 PDFs; no code, no README (at the time) |
+| PDF text extraction (2026-10-17) | `pypdf` (Python 3.12.3, pypdf 6.21.1) → temp .txt | All 3 PDFs extracted cleanly (9+9+3 pages); read in full |
+| Course resource 1745320 (2026-10-17) | HTTP GET (direct Ilias link) | 200 → *Interpretable Machine Learning* book site (3rd ed., C. Molnar) |
+| Course resources 1745316, 1745310 (2026-10-17) | HTTP GET ×2 each | 403 (Ilias login required); no bypass attempted |
+| Full dataset (2026-10-17) | GET from brief's GitHub URL | 3,638,285 bytes; 2,019 rows; 392 pos (19.4%); 101 final inclusion; 169 empty abstracts; 11 duplicates; no date column |
+| **Directory listing (2026-11-03)** | `Get-ChildItem -Force` + timestamps | 4 files: 3 PDFs (2026-10-14), `baseline.ipynb` (created **2026-11-03 13:52:09**, 13,658 B), README.md (2026-10-17). No data, no src/, no other files. |
+| **`baseline.ipynb` inspection (2026-11-03)** | Full notebook read (cells + metadata) | Starter notebook: tasks 1.1–1.5; data path `../../data/synergy/Nagtegaal_2019.csv`; 3-way split 360/120/120 (SEED 42, stratified); TF-IDF (1–2g, min_df=2, max_features=20k, sublinear) → 12,589 features; LR (balanced, max_iter=1000, rs=42); **recorded outputs: val acc 0.875, val macro F1 0.7875** (kernel "NLP Course", Python 3.10.19); template artifacts noted. Not executed, not modified by us. |
+| **sciebo link (2026-11-03)** | HTTP GET (public share) | Accessible without login; contains exactly one file: `Nagtegaal_2019.csv` |
+| **sciebo dataset download (2026-11-03)** | GET → `D:\Temp\opencode\Nagtegaal_2019_sciebo.csv` | 1,094,242 bytes; **SHA-256 `9f4b4f6b09ede8a2e3290ba9bef3ec7a606da7d7db487de32b2ba7dfb0697b02`**; 600 rows; 6 columns (same schema); 600 unique record_ids (range 1–2018); **116/600 = 19.3%** T/A positives; 34/600 = 5.7% final inclusion; **0 duplicates**; 54 empty abstracts; titles match nudges topic |
+| **Subset check (2026-11-03)** | Re-downloaded full file from brief's URL (3,638,285 B; SHA-256 `abfbdb973aa125f26ce872a5193c931d0690f7fe2e1fb75551de9c0acecd200f`); joined on `record_id`, compared all fields | Full = 2,019 rows (392 pos = 19.4%); **600-row sciebo file is a strict subset: all ids present, 0 field-level mismatches** |
+| Brief cross-check (2026-11-03) | Keyword scan of brief text (sciebo/synergy/600/download/notebook/split) | Brief references only the full GitHub URL + "around 2,000"; sciebo link, 600-row subset, starter, and split discipline are **not in the brief** → they originate from the starter material |
+| Git state (2026-11-03) | `git status` / `git log` | Repo root = user's home directory, branch `master`, **zero commits** (unchanged) |
+| Temp artifacts (2026-11-03) | `Get-ChildItem D:\Temp\opencode` | Previous session's verification artifacts cleaned up; folder now holds unrelated work from another project (out of scope, untouched) |
+
+*Current temp verification artifacts (NOT part of the project, re-downloadable): `D:\Temp\opencode\Nagtegaal_2019_sciebo.csv` (official 600-row file), `D:\Temp\opencode\Nagtegaal_2019_full_github.csv` (full 2,019-row file).*
