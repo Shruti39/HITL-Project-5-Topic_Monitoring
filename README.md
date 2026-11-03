@@ -5,17 +5,15 @@
 
 | Status field            | Value                                                                 |
 |-------------------------|-----------------------------------------------------------------------|
-| Current phase           | **Phase Two — Awaiting user approval**                                |
-| Last completed task     | T003a (starter notebook investigation + official dataset re-verification) |
-| Current task            | User review of this README; approval of plan (see §G)                 |
-| Files changed this session | Updated `README.md` only. `baseline.ipynb` (new course artifact, arrived 2026-11-03) inspected, NOT modified. |
-| Tests executed          | None (documentation-only phase; verification checks in §I)            |
-| Outstanding errors      | 2 of 3 Ilias course links return HTTP 403 (login required)            |
-| Exact next action       | Wait for user approval → then execute T005 (project setup)            |
+| Current phase           | **Phase Three — Implementation** (plan approved 2026-11-03)           |
+| Last completed task     | T006 (data module + EDA notebook, executed end-to-end locally)        |
+| Current task            | T007 — reproduce + evaluate the baseline (starter tasks 1.2–1.3)      |
+| Files changed this session | `README.md`; `baseline.ipynb` (ONE documented path edit per A7 — all other cells untouched); created `src/data.py`, `notebooks/01_data_exploration.ipynb` (executed, outputs embedded), `requirements.txt`, `.gitignore`, `data/` (2 datasets), `data/annotations/README.txt`; git initialized |
+| Tests executed          | `01_data_exploration.ipynb` executed end-to-end locally (kernel `python3`, pandas 2.3.0): 0 errors, key outputs verified (§I). Datasets SHA-256-verified after copy. **Starter baseline NOT yet re-executed** — that is the T007 gate. |
+| Outstanding errors      | None. (2 of 3 Ilias links still HTTP 403 — see Q1.)                   |
+| Exact next action       | T007: `src/model.py` + `notebooks/02_baseline_evaluation.ipynb`; local pre-flight run, then the **official reproduction gate on the YourAI cluster** (val acc ≈0.875, val macro F1 ≈0.7875, 12,589 features) |
 
-> ⚠️ No implementation code has been written or modified. All existing files (including the new `baseline.ipynb`) are preserved as-is.
->
-> **Session note (2026-11-03):** A new course artifact, `baseline.ipynb` (starter notebook with task instructions and run baseline), appeared in the project folder on 2026-11-03 13:52 — *after* the previous session (2026-10-17). It contains information that refines the plan: the **official course dataset is a 600-row sciebo-distributed subset** of the full 2,019-row Nagtegaal_2019 file, and the course mandates a **3-way (train/val/test) split** with test reserved for final evaluation. All details and the reconciliation are in §B.4, §C, §D, §I.
+> **Session note (2026-11-03):** The user **approved the plan** (T004 complete): A2–A7 + task order. Q7 answered: `baseline.ipynb` was **provided by the lecturer via Ilias** (it is legitimate course material). Q8 answered: **work will run on the YourAI cluster in the course `nlp-course` env** (Python 3.10.19). T005 (setup) and T006 (data module + EDA) are complete and verified (§I). Local machine is used for development/verification only; the cluster is the official execution environment (local versions: pandas 2.3.0, sklearn 1.7.0 — may differ from the cluster).
 
 ---
 
@@ -40,10 +38,11 @@ The course frames the work as an **evidence-driven model development cycle** on 
 6. **System evaluation** — How much screening work can be saved without missing too many relevant papers?
 
 **Current state of the project:**
-- Four files exist in the project folder: 3 reference PDFs (brief + 2 reference papers), the course **starter notebook `baseline.ipynb`** (new, 2026-11-03), and this README. No `src/` modules, no data, no report yet.
-- The **official course dataset (600-row sciebo subset)** has been downloaded to a temp location and **verified field-by-field** against the brief's full dataset (see §I). It is **not yet copied into the project folder**.
-- The course starter's baseline results (val accuracy 0.875, val macro F1 0.7875) are **recorded in the notebook's outputs but not yet re-executed/validated** by us.
-- 1 of 3 Ilias course links is accessible (the *Interpretable Machine Learning* book); 2 are behind Ilias login (HTTP 403). `baseline.ipynb` may be the content of one of those blocked links (Q7).
+- Project is set up and under version control (git, first commits made 2026-11-03). Structure per §E: `data/` (both datasets in place, checksums verified), `src/data.py` (done), `notebooks/01_data_exploration.ipynb` (done, executed with outputs), starter `baseline.ipynb` (one documented path edit, otherwise untouched).
+- The **official course dataset (600-row sciebo subset)** is at `data/synergy/Nagtegaal_2019.csv` (SHA-256 verified); the full 2,019-row file is at `data/full/Nagtegaal_2019.csv` (optional extra analyses only).
+- Data exploration (starter task 1.1) is done: class balance, label funnel, 54 title-only records, 0 duplicates, text statistics, examples, and the mandated 360/120/120 split are all documented with executed outputs in notebook 01.
+- The course starter's baseline results (val accuracy 0.875, val macro F1 0.7875, 12,589 features) are **recorded in the starter's outputs but not yet re-executed/validated** — that is the T007 reproduction gate.
+- 1 of 3 Ilias course links is accessible (the *Interpretable Machine Learning* book); 2 are behind Ilias login (HTTP 403). Q7 answered: the starter notebook came from the lecturer via Ilias; the *other* blocked link's content (possibly rubric/deadlines) is still unknown (Q1, low priority).
 
 ---
 
@@ -150,7 +149,7 @@ A systematic review on *nudges aimed at healthcare professionals* was previously
 
 ## E. Proposed Architecture
 
-> **Not created yet** — Phase One is documentation only. Files below are proposed for approval (T004).
+> **Status:** structure created in T005 (2026-11-03). Done so far: `data/` (datasets in place), `src/data.py`, `notebooks/01_data_exploration.ipynb`, `requirements.txt`, `.gitignore`. Remaining `src/` modules and notebooks 02–09 are created by T007–T014 as approved.
 
 **Decision: combination of Python modules + Jupyter notebooks.**
 Justification: the course centers on *interactive exploration, error analysis, and explanation* (HITL perspectives, plots, case studies) → notebooks carry the narrative (and the starter notebook itself is the entry point). But the active-learning loop, metrics (WSS/RRF), and evaluation must be **repeatable and verifiable** → core logic lives in importable Python modules so results are reproducible and testable, while notebooks stay thin (import from `src/`).
@@ -213,12 +212,15 @@ Project  5 Topic Monitoring/
   *Deps: T001 · Output: dataset facts in §C + §I · Acceptance: record count ≈ 2,000, positive rate ≈ 19%, columns understood, download reproducible · Evidence: full file 2,019 rows; 392/2,019 = 19.4%; re-downloaded 2026-11-03 (3,638,285 bytes, SHA-256 `abfbdb97…`), edge cases documented.*
 - [x] **T003a — Investigate the new starter notebook; verify the official course dataset (sciebo).**
   *Deps: T001 · Output: §B.4, §C row 4, updated §D · Acceptance: starter content summarized; official dataset downloaded, checksummed, and related to the full file · Evidence: `baseline.ipynb` read in full (created 2026-11-03 13:52); sciebo link public, single CSV, 1,094,242 bytes, SHA-256 `9f4b4f6b09ede8a2e3290ba9bef3ec7a606da7d7db487de32b2ba7dfb0697b02`; 600 rows; 116/600 = 19.3% T/A positives; 34/600 = 5.7% final inclusion; 0 duplicates; 54 empty abstracts; 600 unique record_ids; **strict subset of the full file with zero field-level mismatches**; starter recorded outputs (360/120/120, 12,589 features, val acc 0.875, val macro F1 0.7875) recorded as *not yet re-executed*.*
-- [ ] **T004 — Get user approval:** A2 (variant), A3 (stack + environment per Q8), A4 (evaluation design), A5 (deliverable), A6 (git init), A7 (layout + one-line starter path adaptation), task order. *(A1 no longer needs approval — confirmed by course material.)*
-  *Deps: T001–T003a · Output: decisions recorded in §G · Acceptance: explicit user approval (or documented changes)*
-- [ ] **T005 — Project setup.**
+- [x] **T004 — Get user approval:** A2 (variant), A3 (stack + environment per Q8), A4 (evaluation design), A5 (deliverable), A6 (git init), A7 (layout + one-line starter path adaptation), task order. *(A1 no longer needed — confirmed by course material.)*
+  *Deps: T001–T003a · Output: decisions recorded in §G · Acceptance: explicit user approval (or documented changes) · Evidence: user approval 2026-11-03 ("yes that seems good to go"); Q7 answered (starter provided by lecturer via Ilias); Q8 answered (YourAI cluster, `nlp-course` env). Decisions recorded in §G.1.*
+- [x] **T005 — Project setup.**
   *Deps: T004 · Output: folder structure per §E; dataset copied to `data/synergy/Nagtegaal_2019.csv` (SHA-256 must equal `9f4b4f6b…`); one documented path edit in `baseline.ipynb` (A7); `requirements.txt`; `.gitignore`; git init + first commit · Acceptance: structure exists; checksum matches; starter loads data from its new path (load cell only); repo initialized*
-- [ ] **T006 — Data module + exploration notebook (starter task 1.1).**
+  *Evidence (2026-11-03): structure created (`data/{synergy,full,new_papers,annotations}`, `src`, `notebooks`, `report`, `scripts`); both datasets copied with SHA-256 re-verified after copy (both match §I); starter path edit is exactly one line in the load cell (`../../data/synergy/…` → `data/synergy/…`), notebook JSON validated (12 cells), path resolves from notebook location; `requirements.txt` + `.gitignore` created; git initialized with first commit `9806809` (8 files, clean tree).*
+- [x] **T006 — Data module + exploration notebook (starter task 1.1).**
   *Deps: T005 · Output: `src/data.py` (incl. mandated split); `notebooks/01_data_exploration.ipynb` (class balance, 54 empty abstracts, 0 duplicates, text length distributions, sample records) · Acceptance: notebook runs end-to-end; findings documented; empty-abstract handling per Q6 decision*
+  *Evidence (2026-11-03): `src/data.py` implements checksum-verified loading, `text`/`label` preparation (title-only records tolerated — Q6 default), and the exact mandated split protocol; `01_data_exploration.ipynb` executed end-to-end locally (kernel `python3`, pandas 2.3.0, matplotlib 3.10.0) with **0 error outputs**, 2 figures embedded; key outputs verified: (600, 6); 116/484 (19.3%); 34/566 (5.7%); 0 inclusions outside T/A passes; 54 title-only (3 = 5.6% T/A-passed); 0 duplicates; text lengths (≈277 vs ≈249 words by label); split 360/120/120 with 70/23/23 positives. Findings documented in the notebook's "Findings" + summary cells.*
+  *Note: local execution is a development verification; the official run is on the cluster (`nlp-course` env). Outputs will be refreshed by the cluster run.*
 - [ ] **T007 — Reproduce + evaluate the baseline (starter tasks 1.2–1.3).**
   *Deps: T006 · Output: `src/model.py`; `notebooks/02_baseline_evaluation.ipynb`; **reproduction gate first: starter protocol → val accuracy ≈0.875, val macro F1 ≈0.7875, 12,589 features (R12);** then extension: precision/recall/F1 per class, confusion matrix, ROC-AUC, misclassified-example analysis with patterns (evidence vs. hypothesis) · Acceptance: gate numbers reproduced (discrepancy investigated before proceeding); extension runs on val only; test set untouched*
 - [ ] **T008 — Evaluation framework (WSS, RRF@10, vs. random).**
@@ -243,25 +245,27 @@ Project  5 Topic Monitoring/
 ## G. Decisions and Questions
 
 ### G.1 Decisions confirmed (user or course material)
-- **A1 — Dataset = Nagtegaal_2019, official 600-row sciebo file** — confirmed by the course's own starter material (2026-11-03, §B.4/§I). No longer an assumption.
-- *(No user decisions yet — awaiting review of this README.)*
+- **A1 — Dataset = Nagtegaal_2019, official 600-row sciebo file** — confirmed by the course's own starter material (2026-11-03, §B.4/§I).
+- **User approval of the full plan (2026-11-03):** all of A2–A7 + task order approved:
+  1. **A2 — Variant:** primary "systematic review / nudges" variant.
+  2. **A3 — Stack:** Python 3 + scikit-learn + shap + pandas/matplotlib; OpenAlex API for the living update.
+  3. **A4 — Evaluation design:** course 3-way split for the final model (val for development, test reserved); AL simulation as separate analysis on the full 600-row set; WSS@95/100 & RRF@10 vs. random.
+  4. **A5 — Deliverable:** reproducible repo + report (format TBC via Q1/Q5).
+  5. **A6 — Version control:** `git init` inside the project folder (done, T005).
+  6. **A7 — Layout & starter adaptation:** dataset at `data/synergy/Nagtegaal_2019.csv`; one documented path edit in `baseline.ipynb`; starter otherwise untouched (done, T005).
+  7. **Task order** per §F (T010/T013 may move earlier if the course timeline requires).
+- **Q7 answered (2026-11-03):** `baseline.ipynb` was **provided by the lecturer via Ilias** — legitimate course material, approved for use and extension.
+- **Q8 answered (2026-11-03):** official execution environment = **YourAI cluster, course `nlp-course` conda env** (Python 3.10.19). The local Windows machine is for development/verification only (local versions: pandas 2.3.0, sklearn 1.7.0, matplotlib 3.10.0; `shap` not installed locally).
 
 ### G.2 Decisions requiring user approval
-1. **A2 — Variant:** primary "systematic review / nudges" variant (CrisisMMD alternative only with lecturer approval).
-2. **A3 — Stack:** Python 3 + scikit-learn + shap + pandas/matplotlib; OpenAlex API for the living update. **Environment per Q8** (course `nlp-course` env on YourAI cluster vs. local).
-3. **A4 — Evaluation design (updated):** course 3-way split for the final model (val for development, test reserved); AL simulation as separate analysis on the full 600-row set; WSS@95/100 & RRF@10 vs. random.
-4. **A5 — Deliverable:** reproducible repo + report (format TBC via Q1/Q5).
-5. **A6 — Version control:** `git init` inside the project folder.
-6. **A7 — Layout & starter adaptation:** dataset at `data/synergy/Nagtegaal_2019.csv`; one documented path edit in `baseline.ipynb` (`../../data/synergy/…` → `data/synergy/…`); starter otherwise untouched. (Or adopt the course/cluster layout if required — tell me.)
-7. **Task order** as listed in §F (in particular: annotation subtask T010 and living update T013 may move earlier if the course timeline requires).
+- *(none outstanding — all plan items approved 2026-11-03. New items will be recorded here before execution, per project rules.)*
 
 ### G.3 Information the user needs to provide
-- **Q1/Q7:** Where did `baseline.ipynb` come from (which Ilias link or other source)? Is the other blocked link's content (rubric, deadlines, extra requirements) still needed?
-- **Q2:** details of the course's human-annotation subtask (platform, subset, timing, second annotator?).
-- **Q3:** Open Alex access expectations (API key?) and whether IEEE Xplore is required or optional.
-- **Q5:** deliverable format, deadlines, individual vs. group.
-- **Q6:** preferences on empty-abstract (54 records) handling — proposed default: title + possibly-empty abstract concatenated; title-only records tolerated.
-- **Q8:** work environment — YourAI cluster (`nlp-course` conda env) vs. local Python.
+- **Q1:** content of the remaining blocked Ilias link(s) (possibly rubric/deadlines/extra requirements). Low priority — the starter notebook is now the most concrete course instruction we have; share whenever convenient.
+- **Q2:** details of the course's human-annotation subtask (platform, subset, timing, second annotator?). Needed before T010.
+- **Q3:** Open Alex access expectations (API key?) and whether IEEE Xplore is required or optional. Needed before T013.
+- **Q5:** deliverable format, deadlines, individual vs. group. Needed for T014.
+- **Q6:** *(default applied in T006: title + possibly-empty abstract concatenated; title-only records tolerated. Raise an objection if you prefer different handling — changing it now is cheap.)*
 
 ### G.4 Risks, dependencies, limitations
 - **Blocked course resources (Q1):** may contain additional/contradicting requirements — plan may need revision once content is known (partially mitigated: starter notebook already arrived and is now the most concrete course instruction we have).
@@ -269,8 +273,10 @@ Project  5 Topic Monitoring/
 - **No publication dates in either dataset file:** the "living" aspect cannot be evaluated on the files alone; it depends on external queries (Open Alex/IEEE) and their stability. (Mitigation: document query + results snapshot in `data/new_papers/`.)
 - **Small dataset (600 records):** model headroom is limited (by design per the brief); overfitting risk with any complex model → baseline stays simple per R2/R4. A 120-record test set has wide confidence intervals → report uncertainty (e.g., bootstrap) where relevant.
 - **Label subjectivity:** historical T/A labels are one reviewer cohort's judgments; our annotations may legitimately disagree — this is expected and is itself an analysis object (R9), not an error to eliminate.
-- **Starter outputs not yet re-executed by us:** the 0.875/0.7875 numbers are *recorded* course outputs; our reproduction (T007 gate) is the first local validation.
-- **Environment:** no Python environment/venv exists for the project yet; `pip` installs are **not performed before approval** (per project rules).
+- **Starter outputs not yet re-executed by us:** the 0.875/0.7875 numbers are *recorded* course outputs; our reproduction (T007 gate) is the first execution on the official environment.
+- **Version drift between local and cluster:** local verification uses pandas 2.3.0 / sklearn 1.7.0; the cluster's `nlp-course` env versions are unverified. The T007 gate is judged on the **cluster** run; a local pre-flight is development aid only. If local and cluster results differ slightly, investigate (sklearn version, BLAS, random-state behavior) before accepting either.
+- **`shap` availability on the cluster is unverified** — checked during T011; fallback = coefficient-based + permutation importance (still covers the transparency requirement via the *Interpretable ML* book resource).
+- **Git identity:** commits use the pre-existing global identity `RajDumbre <raj.22010810@gmail.com>` (verified 2026-11-03; no new identity invented).
 
 ---
 
@@ -310,5 +316,11 @@ Never reset the checklist because a new session started. If this README is missi
 | Brief cross-check (2026-11-03) | Keyword scan of brief text (sciebo/synergy/600/download/notebook/split) | Brief references only the full GitHub URL + "around 2,000"; sciebo link, 600-row subset, starter, and split discipline are **not in the brief** → they originate from the starter material |
 | Git state (2026-11-03) | `git status` / `git log` | Repo root = user's home directory, branch `master`, **zero commits** (unchanged) |
 | Temp artifacts (2026-11-03) | `Get-ChildItem D:\Temp\opencode` | Previous session's verification artifacts cleaned up; folder now holds unrelated work from another project (out of scope, untouched) |
+| User approval (T004, 2026-11-03) | Conversation | Plan approved (A2–A7 + task order); Q7: starter provided by lecturer via Ilias; Q8: YourAI cluster, `nlp-course` env |
+| T005 setup (2026-11-03) | `New-Item` dirs; `Copy-Item`; `python hashlib`; `git init/commit` | Structure created; `data/synergy/Nagtegaal_2019.csv` SHA-256 `9f4b4f6b…b0697b02` verified after copy; `data/full/Nagtegaal_2019.csv` SHA-256 `abfbdb97…cd200f` verified after copy; `requirements.txt`, `.gitignore`, `data/annotations/README.txt` created; git root-commit `9806809` (8 files), working tree clean |
+| Starter path edit (T005, 2026-11-03) | `edit` (1 replacement) + JSON validation | Exactly one line changed in `baseline.ipynb` load cell: `../../data/synergy/Nagtegaal_2019.csv` → `data/synergy/Nagtegaal_2019.csv`; notebook JSON valid (12 cells); relative path resolves from the notebook's location; all other cells byte-identical |
+| Local env survey (2026-11-03) | `importlib` probes | pandas 2.3.0, scikit-learn 1.7.0, matplotlib 3.10.0, nbclient/nbformat/ipykernel available (notebook execution possible locally); **shap missing locally** (T011 concern, cluster env unverified) |
+| T006 data module (2026-11-03) | `src/data.py` written; pre-computation script run | Checksum-verified loader (raises on mismatch / duplicate ids); `prepare()` (title+abstract concat, title-only tolerated, `label` = T/A target); `make_splits()` = exact starter protocol (360/120/120 on 600 rows); pre-computed findings: 116 T/A passes → 34 ultimately included (29.3%); 0 inclusions outside T/A passes; 54 title-only (3 = 5.6% passed); text ≈277 vs ≈249 words (pos/neg); split balance 70/23/23 |
+| T006 EDA notebook (2026-11-03) | Built with `nbformat`, executed with `nbclient` (kernel `python3`), outputs inspected programmatically | `notebooks/01_data_exploration.ipynb` ran end-to-end, **0 error outputs**, 2 PNG figures embedded; all key outputs verified: (600, 6); 116/484; 34/566; "Of 116 T/A passes, 34"; 54 empty abstracts; 0 duplicates; "train: 360 val: 120 test: 120"; 70/360, 23/120. Findings documented in-cell (incl. implications table) |
 
 *Current temp verification artifacts (NOT part of the project, re-downloadable): `D:\Temp\opencode\Nagtegaal_2019_sciebo.csv` (official 600-row file), `D:\Temp\opencode\Nagtegaal_2019_full_github.csv` (full 2,019-row file).*
