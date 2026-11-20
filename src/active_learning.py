@@ -38,20 +38,45 @@ Design
   final screening order.
 
 Deterministic for a given ``seed``.
+
+Extension for Project Deliverable 1 (Active Learning)
+-----------------------------------------------------
+Two geometric strategies from Lab 04, computed on the same TF-IDF space
+(rows are L2-normalised, so a dot product is a cosine similarity):
+
+  - ``novelty`` (diversity-based): unlabeled record whose most similar
+    labeled record is least similar, i.e. ``argmax 1 - max_j cos(x, l_j)``.
+    With one query per round this is identical to Lab 04's farthest-first
+    batch construction.
+  - ``representative`` (representativeness-based): Lab 04's relative
+    representativeness, ``mean cos(x, other pool records) - mean cos(x,
+    labeled records)`` — records typical of what is still unlabeled but
+    under-represented in what is already labeled.
+
+Optional held-out evaluation: if ``eval_df`` is given, every round also
+records the current model's macro-F1 and WSS@95 on that data (e.g. the
+validation split). Pass the *training split* as ``df`` so that validation
+and test records never enter the acquisition pool or the vocabulary.
+Without ``eval_df`` the function behaves exactly as before (notebook 04).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Sequence
+from typing import Optional, Sequence
 
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score
 
-from .evaluate import wss_at
+from .evaluate import order_labels, wss_at
 
+# Strategies of the original screening study (notebook 04).
 STRATEGIES = ("uncertainty", "certainty", "random", "mixed")
+# The four strategy families required by Project Deliverable 1.
+REQUIRED_STRATEGIES = ("random", "uncertainty", "novelty", "representative")
+ALL_STRATEGIES = STRATEGIES + ("novelty", "representative")
 
 
 @dataclass
@@ -108,6 +133,29 @@ def _make_vectorizer() -> TfidfVectorizer:
     )
 
 
+def _novelty_scores(X_pool, X_labeled) -> np.ndarray:
+    """Diversity (Lab 04 novelty): 1 - cosine similarity to the nearest
+    labeled record. Higher = farther from everything labeled so far."""
+    nearest = np.asarray((X_pool @ X_labeled.T).max(axis=1).todense()).ravel()
+    return 1.0 - nearest
+
+
+def _representativeness_scores(X_pool, X_labeled) -> np.ndarray:
+    """Representativeness (Lab 04 relative representativeness):
+    mean cosine to the *other* unlabeled records minus mean cosine to the
+    labeled records. Self-similarity is removed exactly (squared row norm,
+    i.e. 1 for non-empty TF-IDF rows, 0 for empty ones)."""
+    n = X_pool.shape[0]
+    if n == 1:
+        return np.zeros(1)
+    pool_sum = np.asarray(X_pool.sum(axis=0)).ravel()
+    self_sim = np.asarray(X_pool.multiply(X_pool).sum(axis=1)).ravel()
+    pool_support = (X_pool @ pool_sum - self_sim) / (n - 1)
+    labeled_mean = np.asarray(X_labeled.mean(axis=0)).ravel()
+    labeled_support = X_pool @ labeled_mean
+    return np.asarray(pool_support - labeled_support).ravel()
+
+
 def run_screening_simulation(
     df: pd.DataFrame,
     strategy: str = "uncertainty",
@@ -115,11 +163,16 @@ def run_screening_simulation(
     seed: int = 42,
     text_col: str = "text",
     label_col: str = "label",
+    eval_df: Optional[pd.DataFrame] = None,
 ) -> ScreeningResult:
     """Run one full simulated screening loop over ``df`` (all rows labeled
-    by the end). Deterministic for a given ``seed``."""
-    if strategy not in STRATEGIES:
-        raise ValueError(f"Unknown strategy {strategy!r}; use one of {STRATEGIES}.")
+    by the end). Deterministic for a given ``seed``.
+
+    ``df`` is the acquisition pool (labels revealed only when queried, except
+    for the stratified seed set). ``eval_df`` (optional) is held-out data that
+    is scored after every round but never queried."""
+    if strategy not in ALL_STRATEGIES:
+        raise ValueError(f"Unknown strategy {strategy!r}; use one of {ALL_STRATEGIES}.")
 
     rng = np.random.default_rng(seed)
     n = len(df)
@@ -136,7 +189,11 @@ def run_screening_simulation(
     found = int(labels[np.array(query_order)].sum())
 
     # --- fixed label-free feature space -------------------------------------
-    X_all = _make_vectorizer().fit_transform(df[text_col].fillna(""))
+    vectorizer = _make_vectorizer()
+    X_all = vectorizer.fit_transform(df[text_col].fillna(""))
+    if eval_df is not None:
+        X_eval = vectorizer.transform(eval_df[text_col].fillna(""))
+        y_eval = eval_df[label_col].to_numpy(dtype=int)
 
     def fit_current() -> LogisticRegression:
         lab = labels[np.array(query_order)]
@@ -169,6 +226,13 @@ def run_screening_simulation(
         recall.append(found / total_positives)
         entry.update(n_labeled=len(query_order), wss95=w, wss100=w100,
                      recall=found / total_positives)
+        if eval_df is not None:
+            p_eval = model.predict_proba(X_eval)[:, 1]
+            entry.update(
+                eval_macro_f1=f1_score(y_eval, (p_eval >= 0.5).astype(int),
+                                       average="macro"),
+                eval_wss95=wss_at(order_labels(y_eval, p_eval), 0.95)[0],
+            )
         log.append(entry)
 
     model = fit_current()
@@ -191,6 +255,14 @@ def run_screening_simulation(
         elif strategy == "certainty":
             choice = int(np.argmax(p))
             used = "certainty"
+        elif strategy == "novelty":
+            choice = int(np.argmax(_novelty_scores(X_all[remaining],
+                                                   X_all[query_order])))
+            used = "novelty"
+        elif strategy == "representative":
+            choice = int(np.argmax(_representativeness_scores(
+                X_all[remaining], X_all[query_order])))
+            used = "representative"
         else:  # mixed: even rounds -> uncertainty, odd -> certainty
             if round_no % 2 == 0:
                 choice = int(np.argmin(np.abs(p - 0.5)))
