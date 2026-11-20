@@ -11,11 +11,9 @@ professionals); the target is `label_abstract_screening`.
 
 ## Team
 
-| Name | Role |
-|---|---|
-| Raj Dumbre | Project setup, data pipeline, baseline, screening simulation, transparency, allocation, living update |
-| *TODO: full name* | Active Learning deliverable (diversity / representative sampling, repeated experiments) |
-| *TODO: full name* | *TODO* |
+- Raj Dumbre
+- Shruti Edke
+- Yashi Jain
 
 ## Deliverables
 
@@ -67,8 +65,8 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 Python 3.10–3.12.
 
 ```bash
-git clone <this-repository-url>
-cd hitl2026-research-scout
+git clone https://github.com/Shruti39/HITL-Project-5-Topic_Monitoring.git
+cd HITL-Project-5-Topic_Monitoring
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
