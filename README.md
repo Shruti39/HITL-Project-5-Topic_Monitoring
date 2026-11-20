@@ -24,6 +24,14 @@ professionals); the target is `label_abstract_screening`.
 The main notebook contains the setup, learning curves (mean ± std over 5 seeds), discussion,
 limitations and conclusions. Its outputs are committed, so it can be reviewed without re-running.
 
+**Other notebooks in this repository** (not part of the Deliverable 1 submission):
+
+| Notebooks | Purpose |
+|---|---|
+| `01`, `02` | Data exploration and baseline reproduction / evaluation. Deliverable 1 builds on this baseline |
+| `04` | Earlier exploratory screening study (single seed). Superseded by notebook 03 for Deliverable 1 |
+| `05`–`08` | Work in progress for later deliverables (transparency, human–AI allocation, annotation quality, living update) |
+
 **Deliverable 1 in brief.** Random, uncertainty, diversity (novelty) and representative sampling
 were compared under identical conditions: the same 20-label initial sets, a 340-query budget, the
 baseline TF-IDF + logistic regression model, and the same validation data, over 5 seeds.
