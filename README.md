@@ -20,17 +20,18 @@ professionals); the target is `label_abstract_screening`.
 | Deliverable | Main notebook |
 |---|---|
 | **1 — Active Learning** | **[`notebooks/03_active_learning.ipynb`](notebooks/03_active_learning.ipynb)** |
+| **2 — Human Annotation & Quality Evaluation** | **[`notebooks/07_annotation_quality.ipynb`](notebooks/07_annotation_quality.ipynb)** (see [Deliverable 2](#deliverable-2--human-annotation-and-quality-evaluation)) |
 
 The main notebook contains the setup, learning curves (mean ± std over 5 seeds), discussion,
 limitations and conclusions. Its outputs are committed, so it can be reviewed without re-running.
 
-**Other notebooks in this repository** (not part of the Deliverable 1 submission):
+**Other notebooks in this repository** (not part of the Deliverable 1 or 2 submissions):
 
 | Notebooks | Purpose |
 |---|---|
 | `01`, `02` | Data exploration and baseline reproduction / evaluation. Deliverable 1 builds on this baseline |
 | `04` | Earlier exploratory screening study (single seed). Superseded by notebook 03 for Deliverable 1 |
-| `05`–`08` | Work in progress for later deliverables (transparency, human–AI allocation, annotation quality, living update) |
+| `05`, `06`, `08` | Work in progress for later deliverables (transparency, human–AI allocation, living update) |
 
 **Deliverable 1 in brief.** Random, uncertainty, diversity (novelty) and representative sampling
 were compared under identical conditions: the same 20-label initial sets, a 340-query budget, the
@@ -41,6 +42,47 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 - Diversity and representative sampling perform worse than random in this setting.
 - Optional relevance-driven strategies find 95 % of the relevant papers with about 45 % fewer
   labels than random order.
+
+## Deliverable 2 — Human Annotation and Quality Evaluation
+
+| Material | Link |
+|---|---|
+| Annotation specification (task, labels, criteria, decision rules, examples, quality control, pilot log) | [`annotation/annotation_specification.md`](annotation/annotation_specification.md) |
+| Label Studio labeling config | [`annotation/label_studio/labeling_config.xml`](annotation/label_studio/labeling_config.xml) |
+| Label Studio tasks (30 records + 5 pilot records) | [`tasks.json`](annotation/label_studio/tasks.json), [`pilot_tasks.json`](annotation/label_studio/pilot_tasks.json) |
+| Exported annotations (raw Label Studio JSON) | [`annotation/export/label_studio_export.json`](annotation/export/label_studio_export.json) |
+| Aggregated and adjudicated labels | [`annotation/export/`](annotation/export/) |
+| Quality evaluation notebook | [`notebooks/07_annotation_quality.ipynb`](notebooks/07_annotation_quality.ipynb) |
+| How to set up Label Studio, annotate, export and reproduce | [`annotation/README.md`](annotation/README.md) |
+
+**Task.** Title/abstract screening of 30 training-split records for the Nagtegaal et al. (2019)
+review: *include / exclude / unsure*, plus the main exclusion reason (the review's own
+criteria: healthcare professionals, nudge, evidence/guidelines, experiment), a 1–5
+confidence rating and a note. Every record is annotated independently by all three team
+members in Label Studio, giving 3 judgements per item. The model prediction and the historical
+decision are hidden from annotators. The sample is stratified by the baseline model's
+probability (10 high / 10 mid / 10 low).
+
+**Evaluation (notebook 07).**
+- Agreement: pairwise agreement, Cohen's κ per pair, Fleiss' κ, Krippendorff's α.
+- Comparison with the historical decisions.
+- Disagreement catalogue with reasons, by probability band and by criterion.
+- Quality checks: 4 gold items, rule consistency, speed, straight-lining.
+- Aggregation: majority, confidence-weighted, reliability-weighted and any-include, followed by
+  team adjudication of the unresolved items.
+
+**Reproduce.**
+
+```bash
+python scripts/build_label_studio_tasks.py                 # regenerate tasks/reference (optional)
+python scripts/setup_label_studio.py create                # Label Studio project via API
+python scripts/setup_label_studio.py export --project <id> # -> annotation/export/
+jupyter nbconvert --to notebook --execute --inplace notebooks/07_annotation_quality.ipynb
+```
+
+The notebook needs only the files in `annotation/`, not the course dataset.
+`src/annotation_quality.py` holds the analysis code. Its κ and α match the `krippendorff` and
+`statsmodels` implementations.
 
 ## Repository structure
 
@@ -55,15 +97,20 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 │   ├── 04_active_screening.ipynb   # earlier single-seed screening study (exploratory)
 │   ├── 05_transparency.ipynb       # word-level explanations
 │   ├── 06_allocation.ipynb         # human–AI work allocation
-│   ├── 07_annotation_quality.ipynb # annotation study (awaiting human annotations)
+│   ├── 07_annotation_quality.ipynb # ★ Deliverable 2 — annotation quality evaluation
 │   └── 08_living_update.ipynb      # ranking newly published papers (Open Alex snapshot)
 ├── src/                            # shared code used by all notebooks
 │   ├── data.py                     # checksum-verified loading + course 60/20/20 split
 │   ├── model.py                    # baseline TF-IDF + logistic regression
 │   ├── evaluate.py                 # WSS / RRF screening metrics
 │   ├── active_learning.py          # simulated screening / Active Learning loop + strategies
+│   ├── annotation_quality.py       # Deliverable 2: Label Studio export parsing, agreement, QC, aggregation
 │   └── explain.py, allocate.py, annotations.py
-├── scripts/download_sciebo.py      # course script to fetch the dataset
+├── annotation/                     # ★ Deliverable 2: specification, Label Studio config/tasks, exports
+├── scripts/
+│   ├── download_sciebo.py          # course script to fetch the dataset
+│   ├── build_label_studio_tasks.py # builds annotation/label_studio/ from data/annotations/
+│   └── setup_label_studio.py       # creates the Label Studio project / downloads the export
 ├── data/                           # datasets (CSV files not committed, see below)
 └── docs/dev_log.md                 # development log (design decisions, verification history)
 ```

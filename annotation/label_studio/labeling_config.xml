@@ -1,0 +1,72 @@
+<View>
+  <Style>
+    .paper-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .title-only  { color: #b45309; font-weight: 600; }
+    .section     { margin-top: 14px; }
+  </Style>
+
+  <Header value="Research Scout: title/abstract screening (nudges for healthcare professionals)" size="4"/>
+  <Text name="intro" value="Decide whether this paper should pass to full-text reading in a review of NUDGES aimed at HEALTHCARE PROFESSIONALS to promote EVIDENCE-BASED practice. Judge from the title and abstract only. When in doubt between include and exclude, use Unsure and write why."/>
+
+  <Collapse>
+    <Panel value="Guidelines and decision rules (open on your first items)">
+      <Header value="Include only if ALL four criteria are met or cannot be ruled out" size="6"/>
+      <Text name="c1" value="C1 Target: the intervention is aimed at healthcare professionals (physicians, nurses, pharmacists, therapists, clinical teams). Not patients, students only, or veterinarians."/>
+      <Text name="c2" value="C2 Nudge: it changes how a decision is presented or supported, without forbidding options or changing payment. Examples: reminders, alerts, decision support, order sets, defaults, checklists, feedback, peer comparison, simplified or reframed information. Not nudges: financial incentives, mandates or bans, formal training courses or lectures alone."/>
+      <Text name="c3" value="C3 Evidence: the goal is behaviour in line with evidence or clinical guidelines (e.g. ordering, prescribing, screening, vaccination, hand hygiene)."/>
+      <Text name="c4" value="C4 Experiment: the paper reports an empirical comparison: RCT, cluster trial, before-after or interrupted time series. A published trial protocol counts. Reviews, guidelines themselves, opinion pieces, case reports and surveys do not."/>
+      <Header value="How to decide" size="6"/>
+      <Text name="r1" value="R1 One criterion clearly violated: Exclude, and pick that criterion as the reason (the first one in the list if several fail)."/>
+      <Text name="r2" value="R2 No criterion clearly violated: Include. At this stage a false exclude is worse than a false include."/>
+      <Text name="r3" value="R3 You cannot tell whether a criterion holds, and the answer would change your decision: Unsure, with a note."/>
+      <Text name="r4" value="R4 Title only (no abstract): decide from the title with the same rules. Exclude only if the title clearly violates a criterion; otherwise Unsure or Include."/>
+      <Text name="r5" value="R5 Use only what is written. Do not look the paper up and do not use your knowledge of the authors or journal."/>
+      <Text name="r6" value="R6 Multi-component interventions (e.g. education plus reminders) pass C2 if at least one component is a nudge."/>
+    </Panel>
+    <Panel value="Examples and difficult cases">
+      <Text name="e1" value="Include: 'Randomised trial of electronic prompts to reduce unnecessary lab tests ordered by hospital physicians'. All four criteria met."/>
+      <Text name="e2" value="Exclude, not on healthcare professionals: 'Text-message reminders to improve patients' medication adherence'. The nudge targets patients."/>
+      <Text name="e3" value="Exclude, not a nudge: 'Pay-for-performance and diabetes care quality in general practice'. Changes economic incentives."/>
+      <Text name="e4" value="Exclude, not an experiment: 'Updated national guideline for the management of hypertension'. A guideline, not a study of how to make clinicians follow it."/>
+      <Text name="e5" value="Difficult: 'Educational outreach visits with audit and feedback to improve prescribing'. Feedback is a nudge, so C2 passes by R6: Include."/>
+      <Text name="e6" value="Difficult: 'Qualitative interviews on why GPs ignore alerts'. Topic fits but no comparison of interventions: Exclude, not an experiment."/>
+    </Panel>
+  </Collapse>
+
+  <View className="section">
+    <Text name="title" value="$title" className="paper-title"/>
+    <Text name="title_only_flag" value="$title_only_note" className="title-only"/>
+    <Text name="abstract" value="$abstract"/>
+  </View>
+
+  <View className="section">
+    <Header value="1. Screening decision" size="5"/>
+    <Choices name="decision" toName="abstract" choice="single-radio" required="true" showInline="true">
+      <Choice value="Include" hint="No criterion is clearly violated (R2)."/>
+      <Choice value="Exclude" hint="At least one criterion is clearly violated (R1). Pick the reason below."/>
+      <Choice value="Unsure"  hint="A criterion cannot be judged from the text and it matters (R3). Write why in the note."/>
+    </Choices>
+  </View>
+
+  <View visibleWhen="choice-selected" whenTagName="decision" whenChoiceValue="Exclude">
+    <Header value="2. Main reason for exclusion (first violated criterion)" size="5"/>
+    <Choices name="exclusion_reason" toName="abstract" choice="single-radio" showInline="false">
+      <Choice value="Not on healthcare professionals" hint="C1"/>
+      <Choice value="Not a nudge" hint="C2"/>
+      <Choice value="Not on evidence/guidelines or behaviour" hint="C3"/>
+      <Choice value="Not an experiment" hint="C4 (review, guideline, opinion, survey, qualitative only)"/>
+      <Choice value="Off-topic" hint="Not about healthcare decisions at all"/>
+    </Choices>
+  </View>
+
+  <View className="section">
+    <Header value="3. Confidence in your decision (1 = guess, 5 = certain)" size="5"/>
+    <Rating name="confidence" toName="abstract" maxRating="5" icon="star" size="medium" required="true"/>
+  </View>
+
+  <View className="section">
+    <Header value="4. Note (required for Unsure; optional otherwise)" size="5"/>
+    <TextArea name="notes" toName="abstract" rows="2" maxSubmissions="1" editable="true"
+              placeholder="e.g. 'unclear whether the alert is shown to nurses or patients'"/>
+  </View>
+</View>

@@ -1,3 +1,8 @@
+NOTE (Deliverable 2): the annotation round now runs in LABEL STUDIO, not in this
+spreadsheet. See annotation/README.md. The two CSVs below remain the source of
+the 30-record sample: scripts/build_label_studio_tasks.py builds the Label Studio
+tasks from them. Do not fill in annotation_sheet.csv.
+
 Annotation tooling for Project 5 (T010 — HITL perspective 3: annotation quality)
 ================================================================================
 

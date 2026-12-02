@@ -11,3 +11,6 @@ __pycache__/
 # --- Local environments (work is executed on the YourAI cluster) ---
 .venv/
 venv/
+
+# --- Label Studio (separate env; local data) ---
+.venv-ls/
