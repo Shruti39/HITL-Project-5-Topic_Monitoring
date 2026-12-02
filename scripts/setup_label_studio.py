@@ -1,19 +1,3 @@
-"""Create the Label Studio project for Deliverable 2, or download its export.
-
-Uses the Label Studio REST API, so the project settings are reproducible and
-the Community Edition limit on "Annotations per task" is set correctly
-(maximum_annotations = number of team members).
-
-    export LS_URL=http://localhost:8080
-    export LS_TOKEN=<Account & Settings -> Personal Access Token (or legacy token)>
-
-    python scripts/setup_label_studio.py create --pilot  # pilot project, 5 other records
-    python scripts/setup_label_studio.py create          # main project + config + 30 tasks
-    python scripts/setup_label_studio.py export --project <id>
-        # -> annotation/export/label_studio_export.json (raw JSON export)
-
-Tested with Label Studio Community Edition 1.23.2.
-"""
 from __future__ import annotations
 
 import argparse
@@ -47,11 +31,11 @@ submitted all 30. Do not look papers up online.</p>
 
 def session(url: str, token: str) -> requests.Session:
     s = requests.Session()
-    if token.count(".") == 2:  # personal access token (JWT refresh token)
+    if token.count(".") == 2:
         r = requests.post(f"{url}/api/token/refresh", json={"refresh": token}, timeout=30)
         r.raise_for_status()
         s.headers["Authorization"] = f"Bearer {r.json()['access']}"
-    else:                      # legacy API token
+    else:
         s.headers["Authorization"] = f"Token {token}"
     return s
 

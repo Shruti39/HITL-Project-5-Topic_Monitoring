@@ -1,20 +1,3 @@
-"""Build the Label Studio task file and the hidden reference file.
-
-Input : data/annotations/annotation_sheet.csv  (the 30 stratified train records)
-        data/annotations/annotation_key.csv    (their historical T/A decisions)
-Output: annotation/label_studio/tasks.json       (import into Label Studio)
-        annotation/label_studio/reference.csv    (NOT for annotators)
-        annotation/label_studio/pilot_tasks.json (5 other train records for the
-                                                  pilot; only if the course
-                                                  dataset is in data/synergy/)
-
-The tasks contain only what an annotator may see: title and abstract. The
-model probability, the stratification band and the historical decision stay
-in reference.csv. Task order is shuffled with seed 42 so that the probability
-bands are not presented in blocks.
-
-    python scripts/build_label_studio_tasks.py
-"""
 from __future__ import annotations
 
 import json
@@ -27,9 +10,6 @@ SHEET = ROOT / "data" / "annotations" / "annotation_sheet.csv"
 KEY = ROOT / "data" / "annotations" / "annotation_key.csv"
 OUT_DIR = ROOT / "annotation" / "label_studio"
 
-# Control (gold) items: decisions that follow directly from the written rules
-# and agree with the historical decision. Used for the gold quality check and
-# for reliability weights. Chosen before any annotation was collected.
 GOLD = {
     42: "Computerised reminders to physicians, RCT: all criteria met",
     434: "Guideline-based decision support for clinicians, controlled trial",
@@ -62,7 +42,7 @@ def main() -> None:
     ref["title_only"] = sheet["abstract"].fillna("").str.strip().eq("").values
     ref["gold"] = ref["record_id"].isin(GOLD).astype(int)
     ref["gold_rationale"] = ref["record_id"].map(GOLD).fillna("")
-    for rid in GOLD:  # gold items must agree with the reference label
+    for rid in GOLD:
         lab = ref.loc[ref.record_id == rid, "reference_label"].item()
         assert lab in ("include", "exclude"), rid
     ref.to_csv(OUT_DIR / "reference.csv", index=False)
@@ -71,8 +51,6 @@ def main() -> None:
 
 
 def build_pilot(exclude_ids: set) -> None:
-    """5 train records outside the sample (2 historical includes, 3 excludes),
-    all with abstracts, for the pilot round. Their labels are not used."""
     import sys
     sys.path.insert(0, str(ROOT))
     from src.data import SYNERGY_CSV, load_all
