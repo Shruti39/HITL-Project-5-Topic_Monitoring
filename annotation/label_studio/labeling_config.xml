@@ -27,6 +27,20 @@
       <Text name="r9" value="R9 Priority when several criteria fail: check Off-topic, then C1, C2, C3, C4, and stop at the FIRST CLEAR failure. That is the reason. A clear later failure decides the case even if earlier criteria are only unclear. Select one reason; mention others in the note."/>
       <Text name="r10" value="R10 Title and abstract do not match: if they describe different papers, ignore the abstract and decide from the title (as in R4). If it is the same paper with a different emphasis, decide from the abstract. In both cases note 'R10: title/abstract mismatch' and lower confidence by at least one star."/>
     </Panel>
+    <Panel value="Label definitions">
+      <Header value="Screening decision" size="6"/>
+      <Text name="def_include" value="Include: no criterion (C1-C4) is clearly violated. The paper goes on to full-text reading."/>
+      <Text name="def_exclude" value="Exclude: at least one criterion is clearly violated. Pick the main reason below."/>
+      <Text name="def_unsure" value="Unsure: a criterion cannot be judged from the text, and the answer would change the decision. Write why in the note. Not for 'include, but not sure': use a low star rating for that."/>
+      <Header value="Exclusion reason (first clear failure in the order below)" size="6"/>
+      <Text name="def_offtopic" value="Off-topic: not about healthcare or clinical decision-making at all (e.g. grant writing, driving, veterinary work outside healthcare)."/>
+      <Text name="def_c1" value="Not on healthcare professionals (C1): the intervention targets patients, the public, students only, veterinarians or administrators."/>
+      <Text name="def_c2" value="Not a nudge (C2): financial incentives, mandates or bans, formal training alone, or a general system improvement with no targeted action (R8)."/>
+      <Text name="def_c3" value="Not on evidence/guidelines or behaviour (C3): outcomes only about attitudes, knowledge, costs or patients' health, with no evidence-based professional behaviour."/>
+      <Text name="def_c4" value="Not an experiment (C4): review, guideline itself, editorial, opinion, ethics essay, case report, cross-sectional survey or purely qualitative study."/>
+      <Header value="Confidence" size="6"/>
+      <Text name="def_conf" value="1 = guess, 3 = probably right, 5 = certain. Lower by at least one star for a title/abstract mismatch (R10)."/>
+    </Panel>
     <Panel value="Examples and difficult cases">
       <Text name="e1" value="Include: 'Randomised trial of electronic prompts to reduce unnecessary lab tests ordered by hospital physicians'. All four criteria met."/>
       <Text name="e2" value="Exclude, not on healthcare professionals: 'Text-message reminders to improve patients' medication adherence'. The nudge targets patients."/>
