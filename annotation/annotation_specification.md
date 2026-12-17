@@ -266,6 +266,8 @@ annotation.
 - **Aggregation strategies**, all compared with the historical decisions:
   - **majority vote** (main strategy): a tie or an *Unsure* majority means *needs discussion*;
   - **confidence-weighted vote**: votes weighted by their 1 to 5 confidence;
+  - **filtered majority vote**: majority vote using only annotators who pass the gold items
+    (≥ 75 %), i.e. quality control by worker filtering;
   - **reliability-weighted vote**: votes weighted by each annotator's gold-item log-odds;
   - **any-include rule**: include if at least one annotator says include or unsure. This is the
     liberal rule often used at title/abstract stage, and it maximises recall.

@@ -307,25 +307,31 @@ def _weighted_vote(g: pd.DataFrame, weights: pd.Series) -> str:
     return max(score, key=score.get)
 
 
+def _majority(votes: Counter) -> str:
+    top = votes.most_common()
+    if not top or top[0][0] == "unsure" or (len(top) > 1 and top[0][1] == top[1][1]):
+        return "needs_discussion"
+    return top[0][0]
+
+
 def aggregate(df: pd.DataFrame, gold: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     d = df[df["decision"].isin(DECISIONS)].copy()
     rel = {}
+    qualified = set(d["annotator"])
     if gold is not None and len(gold):
         for _, r in gold.iterrows():
             p = (r["gold_correct"] + 1) / (r["gold_items"] + 2)
             rel[r["annotator"]] = max(math.log(p / (1 - p)), 0.05)
+        qualified = set(gold.loc[gold["gold_correct"] / gold["gold_items"] >= GOLD_PASS_THRESHOLD,
+                                 "annotator"])
     rows = []
     for rid, g in d.groupby("record_id"):
         votes = Counter(g["decision"])
-        top = votes.most_common()
-        if top[0][0] == "unsure" or (len(top) > 1 and top[0][1] == top[1][1]):
-            maj = "needs_discussion"
-        else:
-            maj = top[0][0]
         rows.append({
             "record_id": rid,
             "votes": dict(votes),
-            "majority": maj,
+            "majority": _majority(votes),
+            "filtered_majority": _majority(Counter(g.loc[g["annotator"].isin(qualified), "decision"])),
             "confidence_w": _weighted_vote(g, g["confidence"].fillna(3)),
             "reliability_w": _weighted_vote(g, g["annotator"].map(rel).fillna(1.0)),
             "any_include": "include" if (votes["include"] + votes["unsure"]) > 0 else "exclude",
@@ -334,7 +340,8 @@ def aggregate(df: pd.DataFrame, gold: Optional[pd.DataFrame] = None) -> pd.DataF
 
 
 def compare_aggregations(agg: pd.DataFrame, ref: pd.DataFrame,
-                         strategies=("majority", "confidence_w", "reliability_w", "any_include")
+                         strategies=("majority", "filtered_majority", "confidence_w",
+                                     "reliability_w", "any_include")
                          ) -> pd.DataFrame:
     m = agg.merge(ref, on="record_id")
     out = []
@@ -344,6 +351,7 @@ def compare_aggregations(agg: pd.DataFrame, ref: pd.DataFrame,
         out.append({
             "strategy": s,
             "decided": len(decided),
+            "coverage": round(len(decided) / len(m), 3) if len(m) else float("nan"),
             "needs_discussion": int((m[s] == "needs_discussion").sum()),
             "accuracy (all items)": round(float((m[s] == m["reference_label"]).mean()), 3),
             "accuracy (decided)": round(float((decided[s] == decided["reference_label"]).mean()), 3)
