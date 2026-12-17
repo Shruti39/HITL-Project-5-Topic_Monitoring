@@ -55,6 +55,7 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 | Exported annotations, pilot | [`annotation/export/pilot/`](annotation/export/pilot/) |
 | Aggregated and final labels (written by the notebook) | [`aggregated_labels.csv`](annotation/export/aggregated_labels.csv), [`final_labels.csv`](annotation/export/final_labels.csv), [`adjudication.csv`](annotation/export/adjudication.csv) |
 | Quality evaluation notebook | [`notebooks/07_annotation_quality.ipynb`](notebooks/07_annotation_quality.ipynb) |
+| Optional part: hybrid human–ML annotation pipeline | [`notebooks/09_hybrid_annotation_pipeline.ipynb`](notebooks/09_hybrid_annotation_pipeline.ipynb) |
 | How to set up Label Studio, annotate, export and reproduce | [`annotation/README.md`](annotation/README.md) |
 
 **Task.** Title/abstract screening of 30 training-split records for the Nagtegaal et al. (2019)
@@ -75,6 +76,12 @@ probability (10 high / 10 mid / 10 low).
   are the majority vote; records it cannot decide use the any-include rule; optional team
   adjudication overrides both.
 
+**Optional part: hybrid human–ML pipeline (notebook 09).** Following Lab 08, the baseline
+model's out-of-fold predictions are combined with our 90 human judgements: model-only vs.
+human-only, confidence-based routing, a screening-specific route where the model may only
+exclude, and the model as tie-breaker for undecided papers. Notebook 09 needs the course dataset
+(see [Getting the dataset](#getting-the-dataset)).
+
 **Reproduce.**
 
 ```bash
@@ -83,9 +90,10 @@ python scripts/setup_label_studio.py create --annotators 1 # Label Studio projec
 python scripts/setup_label_studio.py export --project <id> \
        --out annotation/export/per_annotator/<name>.json    # one export per annotator
 jupyter nbconvert --to notebook --execute --inplace notebooks/07_annotation_quality.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/09_hybrid_annotation_pipeline.ipynb
 ```
 
-The notebook needs only the files in `annotation/`, not the course dataset.
+Notebook 07 needs only the files in `annotation/`, not the course dataset.
 `src/annotation_quality.py` holds the analysis code. Its κ and α match the `krippendorff` and
 `statsmodels` implementations.
 
@@ -103,7 +111,8 @@ The notebook needs only the files in `annotation/`, not the course dataset.
 │   ├── 05_transparency.ipynb       # word-level explanations
 │   ├── 06_allocation.ipynb         # human–AI work allocation
 │   ├── 07_annotation_quality.ipynb # ★ Deliverable 2 — annotation quality evaluation
-│   └── 08_living_update.ipynb      # ranking newly published papers (Open Alex snapshot)
+│   ├── 08_living_update.ipynb      # ranking newly published papers (Open Alex snapshot)
+│   └── 09_hybrid_annotation_pipeline.ipynb # Deliverable 2 (optional): human–ML pipeline
 ├── src/                            # shared code used by all notebooks
 │   ├── data.py                     # checksum-verified loading + course 60/20/20 split
 │   ├── model.py                    # baseline TF-IDF + logistic regression
