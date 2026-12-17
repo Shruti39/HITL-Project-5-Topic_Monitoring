@@ -48,10 +48,12 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 | Material | Link |
 |---|---|
 | Annotation specification (task, labels, criteria, decision rules, examples, quality control, pilot log) | [`annotation/annotation_specification.md`](annotation/annotation_specification.md) |
-| Label Studio labeling config | [`annotation/label_studio/labeling_config.xml`](annotation/label_studio/labeling_config.xml) |
+| Label Studio labeling config and project instructions | [`labeling_config.xml`](annotation/label_studio/labeling_config.xml), [`instructions.html`](annotation/label_studio/instructions.html) |
+| Label Studio project | Not publicly accessible: each annotator ran a local Label Studio instance. The config, instructions, tasks and exports above recreate it (`scripts/setup_label_studio.py`, see [`annotation/README.md`](annotation/README.md)) |
 | Label Studio tasks (30 records + 5 pilot records) | [`tasks.json`](annotation/label_studio/tasks.json), [`pilot_tasks.json`](annotation/label_studio/pilot_tasks.json) |
-| Exported annotations (raw Label Studio JSON) | [`annotation/export/label_studio_export.json`](annotation/export/label_studio_export.json) |
-| Aggregated and adjudicated labels | [`annotation/export/`](annotation/export/) |
+| Exported annotations, main round (raw Label Studio JSON, one file per annotator) | [`annotation/export/per_annotator/`](annotation/export/per_annotator/) |
+| Exported annotations, pilot | [`annotation/export/pilot/`](annotation/export/pilot/) |
+| Aggregated and final labels (written by the notebook) | [`aggregated_labels.csv`](annotation/export/aggregated_labels.csv), [`final_labels.csv`](annotation/export/final_labels.csv), [`adjudication.csv`](annotation/export/adjudication.csv) |
 | Quality evaluation notebook | [`notebooks/07_annotation_quality.ipynb`](notebooks/07_annotation_quality.ipynb) |
 | How to set up Label Studio, annotate, export and reproduce | [`annotation/README.md`](annotation/README.md) |
 
@@ -59,7 +61,8 @@ baseline TF-IDF + logistic regression model, and the same validation data, over 
 review: *include / exclude / unsure*, plus the main exclusion reason (the review's own
 criteria: healthcare professionals, nudge, evidence/guidelines, experiment), a 1–5
 confidence rating and a note. Every record is annotated independently by all three team
-members in Label Studio, giving 3 judgements per item. The model prediction and the historical
+members, each in their own Label Studio instance, giving 3 judgements per item. The rules were
+piloted on 5 other records and refined (rules R8–R10, see the pilot log in the specification). The model prediction and the historical
 decision are hidden from annotators. The sample is stratified by the baseline model's
 probability (10 high / 10 mid / 10 low).
 
@@ -68,15 +71,17 @@ probability (10 high / 10 mid / 10 low).
 - Comparison with the historical decisions.
 - Disagreement catalogue with reasons, by probability band and by criterion.
 - Quality checks: 4 gold items, rule consistency, speed, straight-lining.
-- Aggregation: majority, confidence-weighted, reliability-weighted and any-include, followed by
-  team adjudication of the unresolved items.
+- Aggregation: majority, confidence-weighted, reliability-weighted and any-include. Final labels
+  are the majority vote; records it cannot decide use the any-include rule; optional team
+  adjudication overrides both.
 
 **Reproduce.**
 
 ```bash
 python scripts/build_label_studio_tasks.py                 # regenerate tasks/reference (optional)
-python scripts/setup_label_studio.py create                # Label Studio project via API
-python scripts/setup_label_studio.py export --project <id> # -> annotation/export/
+python scripts/setup_label_studio.py create --annotators 1 # Label Studio project via API
+python scripts/setup_label_studio.py export --project <id> \
+       --out annotation/export/per_annotator/<name>.json    # one export per annotator
 jupyter nbconvert --to notebook --execute --inplace notebooks/07_annotation_quality.ipynb
 ```
 

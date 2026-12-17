@@ -227,7 +227,8 @@ away answers.
 Label Studio Community Edition (tested with 1.23.2). The config is in
 [`label_studio/labeling_config.xml`](label_studio/labeling_config.xml).
 
-- A collapsible panel at the top repeats C1 to C4, R1 to R10 and the examples, so annotators do
+- Collapsible panels at the top repeat C1 to C4 and R1 to R10, define every label ("Label
+  definitions", following the Lab 06 banking example) and give the examples, so annotators do
   not need this document open.
 - Title (bold), then a "TITLE ONLY" warning where applicable, then the abstract.
 - Controls: decision (radio), exclusion reason (radio, shown only after *Exclude*),
