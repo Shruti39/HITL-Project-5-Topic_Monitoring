@@ -1,0 +1,31 @@
+record_id,final_label,band,model_p,model_says,reference_label,title_only,gold,gold_rationale
+16,exclude,mid,0.2938,exclude,exclude,False,1,"Veterinary pain-management guideline: not HCPs, not an experiment"
+17,exclude,mid,0.3627,exclude,exclude,False,0,
+42,include,high,0.8118,include,include,False,1,"Computerised reminders to physicians, RCT: all criteria met"
+134,exclude,low,0.2202,exclude,exclude,False,0,
+151,exclude,low,0.2325,exclude,exclude,False,0,
+188,exclude,low,0.2316,exclude,exclude,False,0,
+272,exclude,low,0.2121,exclude,exclude,False,0,
+434,include,high,0.773,include,include,False,1,"Guideline-based decision support for clinicians, controlled trial"
+451,exclude,mid,0.2945,exclude,exclude,True,0,
+517,exclude,mid,0.2951,exclude,exclude,False,0,
+573,exclude,low,0.2927,exclude,exclude,False,1,Ethics essay on drug rechallenge: not an experiment
+614,exclude,high,0.4518,exclude,exclude,False,0,
+699,include,high,0.5045,include,exclude,False,0,
+746,exclude,low,0.293,exclude,exclude,False,0,
+881,include,mid,0.2936,exclude,exclude,True,0,
+992,exclude,mid,0.3666,exclude,exclude,False,0,
+997,exclude,mid,0.3613,exclude,exclude,False,0,
+998,include,high,0.8139,include,include,False,0,
+1009,include,high,0.4665,exclude,exclude,False,0,
+1039,include,mid,0.3666,exclude,exclude,False,0,
+1075,include,high,0.4597,exclude,exclude,False,0,
+1115,exclude,high,0.5768,include,include,False,0,
+1122,include,high,0.4615,exclude,exclude,False,0,
+1406,exclude,high,0.5824,include,include,False,0,
+1609,exclude,low,0.2935,exclude,exclude,False,0,
+1629,exclude,low,0.2351,exclude,exclude,False,0,
+1664,exclude,low,0.2925,exclude,exclude,False,0,
+1712,exclude,low,0.2923,exclude,exclude,False,0,
+1756,exclude,mid,0.3663,exclude,exclude,False,0,
+1894,exclude,mid,0.2935,exclude,exclude,True,0,

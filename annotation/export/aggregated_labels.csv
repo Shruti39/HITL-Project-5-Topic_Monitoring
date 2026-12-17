@@ -1,0 +1,31 @@
+record_id,votes,majority,filtered_majority,confidence_w,reliability_w,any_include,band,reference_label,gold
+16,exclude:3,exclude,exclude,exclude,exclude,exclude,mid,exclude,1
+17,exclude:3,exclude,exclude,exclude,exclude,exclude,mid,exclude,0
+42,include:3,include,include,include,include,include,high,include,1
+134,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+151,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+188,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+272,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+434,include:3,include,include,include,include,include,high,include,1
+451,"exclude:2, unsure:1",exclude,exclude,exclude,exclude,include,mid,exclude,0
+517,exclude:3,exclude,exclude,exclude,exclude,exclude,mid,exclude,0
+573,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,1
+614,exclude:3,exclude,exclude,exclude,exclude,exclude,high,exclude,0
+699,include:3,include,include,include,include,include,high,exclude,0
+746,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+881,unsure:3,needs_discussion,needs_discussion,needs_discussion,needs_discussion,include,mid,exclude,0
+992,"exclude:2, unsure:1",exclude,exclude,exclude,exclude,include,mid,exclude,0
+997,exclude:3,exclude,exclude,exclude,exclude,exclude,mid,exclude,0
+998,include:3,include,include,include,include,include,high,include,0
+1009,include:3,include,include,include,include,include,high,exclude,0
+1039,include:3,include,include,include,include,include,mid,exclude,0
+1075,"exclude:1, include:2",include,include,include,include,include,high,exclude,0
+1115,exclude:3,exclude,exclude,exclude,exclude,exclude,high,include,0
+1122,"exclude:1, include:1, unsure:1",needs_discussion,needs_discussion,include,needs_discussion,include,high,exclude,0
+1406,"exclude:2, unsure:1",exclude,exclude,exclude,exclude,include,high,include,0
+1609,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+1629,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+1664,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+1712,exclude:3,exclude,exclude,exclude,exclude,exclude,low,exclude,0
+1756,exclude:3,exclude,exclude,exclude,exclude,exclude,mid,exclude,0
+1894,"exclude:2, unsure:1",exclude,exclude,exclude,exclude,include,mid,exclude,0

@@ -91,6 +91,8 @@ The three team members (Raj Dumbre, Shruti Edke, Yashi Jain).
 - **Why us:** we know the review question from earlier project work, and the course setting
   makes outside annotators unrealistic. The drawback is that we wrote the rules ourselves, so
   agreement is probably higher than with outside screeners (section 12).
+- **Note:** one annotator entered decisions prepared beforehand, so their Label Studio timings
+  reflect data entry rather than reading time.
 - **Escalation:** cases the rules cannot settle are marked *Unsure* with a note. They are
   handled by aggregation and, if the team chooses, discussed after everyone has finished
   (section 10).
