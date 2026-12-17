@@ -68,7 +68,7 @@ includes (17 %, close to the dataset's 19 %). The task order in Label Studio is 
 
 ### 4.2 Exclusion reason (required when Exclude, single choice)
 
-The **first** violated criterion in the order C1 → C4. The categories are the exclusion
+The **first** clearly violated criterion in the priority order of R9 (Off-topic → C1 → C2 → C3 → C4). The categories are the exclusion
 reasons in the original review's PRISMA flow diagram.
 
 | Reason | Criterion |
@@ -103,7 +103,7 @@ evidence-based medicine, and reports an experiment.
 ## 6. Decision rules
 
 - **R1 (Exclude):** if one criterion is clearly violated, choose *Exclude* and give that
-  criterion as the reason. If several fail, give the first in the order C1 → C4.
+  criterion as the reason. If several fail, give the first in the priority order of R9 (Off-topic → C1 → C4).
 - **R2 (Include when not ruled out):** if no criterion is clearly violated, choose *Include*.
   Title/abstract screening is a filter for full-text reading, so a wrongly excluded paper is
   lost for good, while a wrongly included one costs a few minutes later.
@@ -119,6 +119,47 @@ evidence-based medicine, and reports an experiment.
   education plus reminders, or outreach plus audit and feedback), C2 passes.
 - **R7 (Independence):** annotate alone. Do not discuss items with teammates until all three
   of you have submitted all 30 tasks.
+
+The next three rules were added after the pilot (section 11). They do not change C1 to C4.
+They only make it clearer how to apply them.
+
+- **R8 (Software, IT and display changes: nudge or general system improvement?):** a change
+  to software, an IT system or a data display passes C2 only if it **steers a professional
+  towards a specific evidence-based or guideline-based action at the moment of a clinical
+  decision**. Ask: *what should the clinician do differently because of this change?*
+  - **Nudge (C2 passes):** a reminder, alert or prompt that appears during a consultation or
+    order entry; a default or pre-filled order set; a checklist; a risk score or recommendation
+    shown **with** the action it calls for; a display that highlights values outside a
+    guideline target or flags an overdue test.
+  - **General system improvement (C2 fails):** a new or faster system, data migration,
+    interoperability or data extraction; reporting or tracking tools aimed only at managers or
+    audits; a display redesign that only makes data easier to read or interpret, with no
+    targeted action.
+  - **Cannot tell:** if the abstract does not say what clinicians see at the moment of the
+    decision, and that would change the decision, choose *Unsure* (R3). Write "R8: unclear
+    whether shown at decision point" in the note.
+- **R9 (Priority when several criteria fail):** check the criteria in this fixed order and
+  stop at the **first clear failure**. That one is the exclusion reason:
+  1. **Off-topic:** the paper is not about healthcare or clinical decision-making at all (e.g.
+     grant writing, driving, veterinary work outside healthcare).
+  2. **C1:** not on healthcare professionals.
+  3. **C2:** not a nudge.
+  4. **C3:** not on evidence or guidelines, or no professional behaviour.
+  5. **C4:** not an experiment.
+
+  A clear failure later in the list still decides the case when earlier criteria are only
+  unclear. For example, if C1 is unclear but the paper is clearly a narrative review, choose
+  *Exclude: Not an experiment*. You may list other failing criteria in the note, but select
+  only one reason.
+- **R10 (Title and abstract do not match):** sometimes the abstract seems to belong to a
+  different paper, or it is only an excerpt such as an introduction or history section and
+  does not describe the paper in the title.
+  - If they clearly describe **different papers**, ignore the abstract and decide from the
+    title alone, as in R4.
+  - If they describe the **same paper with a different emphasis**, decide from the abstract,
+    because it has more detail.
+  - In both cases, write "R10: title/abstract mismatch" in the note and lower your confidence
+    rating by at least one star.
 
 ## 7. Examples and difficult cases
 
@@ -136,13 +177,18 @@ away answers.
 | **Difficult:** "Qualitative interviews on why GPs override drug-interaction alerts" | Exclude: Not an experiment | the topic fits, but no interventions are compared |
 | **Difficult:** "Protocol for a cluster-randomised trial of an order set in primary care" | Include | a trial protocol counts for C4 |
 | **Difficult:** "Effect of a clinical decision support system on patient outcomes" (no professional behaviour reported) | Unsure + note | C3 depends on whether ordering or prescribing behaviour is measured, which the abstract does not say |
+| **Software (R8):** "An EHR pop-up recommending statins for patients above a risk threshold: a before-after study" | Include | the prompt steers towards a guideline action at the decision point |
+| **Software (R8):** "Migrating a hospital to a new electronic health record: effects on documentation time" | Exclude: Not a nudge | a general system improvement with no targeted evidence-based action |
+| **Display (R8):** "A redesigned laboratory results screen and how quickly physicians read it" | Exclude: Not a nudge | it only makes data easier to read; no action is targeted |
+| **Display (R8):** "Colour-flagging HbA1c values above the guideline target in the results view: cluster RCT on treatment intensification" | Include | the display highlights a guideline target and steers towards an action |
+| **Priority (R9):** "A narrative review of reminders for patients' self-care" | Exclude: Not on healthcare professionals | C1 fails first, so the reason is C1 even though C4 also fails |
 
 ## 8. Interface (Label Studio)
 
 Label Studio Community Edition (tested with 1.23.2). The config is in
 [`label_studio/labeling_config.xml`](label_studio/labeling_config.xml).
 
-- A collapsible panel at the top repeats C1 to C4, R1 to R6 and the examples, so annotators do
+- A collapsible panel at the top repeats C1 to C4, R1 to R10 and the examples, so annotators do
   not need this document open.
 - Title (bold), then a "TITLE ONLY" warning where applicable, then the abstract.
 - Controls: decision (radio), exclusion reason (radio, shown only after *Exclude*),
@@ -194,7 +240,10 @@ the sample. Use the same interface, then discuss, then refine this document.
 
 | Date | Pilot items | Problem found | Change made |
 |---|---|---|---|
-| *(to fill)* | | | |
+| 2026-12-17 | 5 pilot records (`pilot_tasks.json`), annotated independently by all three, then discussed | C2 was hard to apply to software-based interventions and graphical displays: annotators could not tell a nudge from a general system improvement | Added **R8**: a software, IT or display change is a nudge only if it steers towards a specific evidence-based action at the moment of decision. Otherwise it is a general system improvement (C2 fails) or, if unclear, *Unsure*. Added software examples to section 7 |
+| 2026-12-17 | same | When several criteria failed, annotators chose different exclusion reasons for the same paper | Added **R9**: a fixed priority order (Off-topic → C1 → C2 → C3 → C4); the first clear failure is the reason |
+| 2026-12-17 | same | One record's abstract did not match its title (it read like an excerpt from another text) | Added **R10**: different papers → decide from the title (as in R4); same paper → decide from the abstract. In both cases note the mismatch and lower the confidence rating |
+| 2026-12-17 | same | Overall eligibility criteria | No change to C1 to C4. The new rules only make clear how to apply them |
 
 Problems already found and fixed during design, before any annotation:
 

@@ -6,7 +6,7 @@
   </Style>
 
   <Header value="Research Scout: title/abstract screening (nudges for healthcare professionals)" size="4"/>
-  <Text name="intro" value="Decide whether this paper should pass to full-text reading in a review of NUDGES aimed at HEALTHCARE PROFESSIONALS to promote EVIDENCE-BASED practice. Judge from the title and abstract only. When in doubt between include and exclude, use Unsure and write why."/>
+  <Text name="intro" value="Decide whether this paper should pass to full-text reading in a review of NUDGES aimed at HEALTHCARE PROFESSIONALS to promote EVIDENCE-BASED practice. Judge from the title and abstract only. Use Unsure only when a criterion cannot be judged from the text and it would change the decision (R3); otherwise express doubt with a low confidence rating."/>
 
   <Collapse>
     <Panel value="Guidelines and decision rules (open on your first items)">
@@ -16,12 +16,16 @@
       <Text name="c3" value="C3 Evidence: the goal is behaviour in line with evidence or clinical guidelines (e.g. ordering, prescribing, screening, vaccination, hand hygiene)."/>
       <Text name="c4" value="C4 Experiment: the paper reports an empirical comparison: RCT, cluster trial, before-after or interrupted time series. A published trial protocol counts. Reviews, guidelines themselves, opinion pieces, case reports and surveys do not."/>
       <Header value="How to decide" size="6"/>
-      <Text name="r1" value="R1 One criterion clearly violated: Exclude, and pick that criterion as the reason (the first one in the list if several fail)."/>
+      <Text name="r1" value="R1 One criterion clearly violated: Exclude, and pick that criterion as the reason (if several fail, the first in the R9 order)."/>
       <Text name="r2" value="R2 No criterion clearly violated: Include. At this stage a false exclude is worse than a false include."/>
       <Text name="r3" value="R3 You cannot tell whether a criterion holds, and the answer would change your decision: Unsure, with a note."/>
       <Text name="r4" value="R4 Title only (no abstract): decide from the title with the same rules. Exclude only if the title clearly violates a criterion; otherwise Unsure or Include."/>
       <Text name="r5" value="R5 Use only what is written. Do not look the paper up and do not use your knowledge of the authors or journal."/>
       <Text name="r6" value="R6 Multi-component interventions (e.g. education plus reminders) pass C2 if at least one component is a nudge."/>
+      <Header value="Added after the pilot (criteria unchanged)" size="6"/>
+      <Text name="r8" value="R8 Software / IT / display changes pass C2 only if they steer the professional towards a specific evidence-based action AT THE MOMENT OF DECISION (prompt or alert at order entry, default or order set, risk score shown with the recommended action, display flagging values outside a guideline target). General system improvements fail C2: new or faster system, data extraction or reporting for managers or audits, a display that only makes data easier to read with no targeted action. Cannot tell and it matters: Unsure, note 'R8: unclear whether shown at decision point'."/>
+      <Text name="r9" value="R9 Priority when several criteria fail: check Off-topic, then C1, C2, C3, C4, and stop at the FIRST CLEAR failure. That is the reason. A clear later failure decides the case even if earlier criteria are only unclear. Select one reason; mention others in the note."/>
+      <Text name="r10" value="R10 Title and abstract do not match: if they describe different papers, ignore the abstract and decide from the title (as in R4). If it is the same paper with a different emphasis, decide from the abstract. In both cases note 'R10: title/abstract mismatch' and lower confidence by at least one star."/>
     </Panel>
     <Panel value="Examples and difficult cases">
       <Text name="e1" value="Include: 'Randomised trial of electronic prompts to reduce unnecessary lab tests ordered by hospital physicians'. All four criteria met."/>
@@ -30,6 +34,11 @@
       <Text name="e4" value="Exclude, not an experiment: 'Updated national guideline for the management of hypertension'. A guideline, not a study of how to make clinicians follow it."/>
       <Text name="e5" value="Difficult: 'Educational outreach visits with audit and feedback to improve prescribing'. Feedback is a nudge, so C2 passes by R6: Include."/>
       <Text name="e6" value="Difficult: 'Qualitative interviews on why GPs ignore alerts'. Topic fits but no comparison of interventions: Exclude, not an experiment."/>
+      <Text name="e7" value="R8 Include: 'An EHR pop-up recommending statins above a risk threshold: before-after study'. Prompt at the decision point steers towards a guideline action."/>
+      <Text name="e8" value="R8 Exclude, not a nudge: 'Migrating a hospital to a new EHR: effects on documentation time'. General system improvement, no targeted action."/>
+      <Text name="e9" value="R8 Exclude, not a nudge: 'A redesigned lab results screen and how quickly physicians read it'. Only easier to read, no targeted action."/>
+      <Text name="e10" value="R8 Include: 'Colour-flagging HbA1c above the guideline target: cluster RCT on treatment intensification'. Display steers towards a guideline action."/>
+      <Text name="e11" value="R9 Exclude, not on healthcare professionals: 'A narrative review of reminders for patients' self-care'. C1 fails first, even though C4 also fails."/>
     </Panel>
   </Collapse>
 
@@ -49,13 +58,13 @@
   </View>
 
   <View visibleWhen="choice-selected" whenTagName="decision" whenChoiceValue="Exclude">
-    <Header value="2. Main reason for exclusion (first violated criterion)" size="5"/>
+    <Header value="2. Main reason for exclusion (first clear failure in the R9 order)" size="5"/>
     <Choices name="exclusion_reason" toName="abstract" choice="single-radio" showInline="false">
+      <Choice value="Off-topic" hint="Checked first (R9): not about healthcare decisions at all"/>
       <Choice value="Not on healthcare professionals" hint="C1"/>
       <Choice value="Not a nudge" hint="C2"/>
       <Choice value="Not on evidence/guidelines or behaviour" hint="C3"/>
       <Choice value="Not an experiment" hint="C4 (review, guideline, opinion, survey, qualitative only)"/>
-      <Choice value="Off-topic" hint="Not about healthcare decisions at all"/>
     </Choices>
   </View>
 

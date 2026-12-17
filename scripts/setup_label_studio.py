@@ -24,6 +24,15 @@ C2 nudge, C3 evidence/guidelines, C4 experiment).</li>
 <li><b>Exclude</b> if one is clearly violated, and pick it as the reason.</li>
 <li><b>Unsure</b> if you cannot tell and it matters, and write why in the note.</li>
 </ul>
+<p>Added after the pilot (criteria unchanged):</p>
+<ul>
+<li><b>R8</b> Software, IT or display changes are a nudge only if they steer towards a specific
+evidence-based action at the moment of decision. General system improvements are not.</li>
+<li><b>R9</b> If several criteria fail, the reason is the first clear failure in the order
+Off-topic, C1, C2, C3, C4.</li>
+<li><b>R10</b> If the title and abstract do not match, decide from the title when they describe
+different papers and from the abstract otherwise. Note the mismatch and lower your confidence.</li>
+</ul>
 <p>Work alone. Do not discuss items with your teammates until everyone has
 submitted all 30. Do not look papers up online.</p>
 """
