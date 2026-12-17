@@ -8,7 +8,9 @@ HITL 2026, HSBI. Team: Raj Dumbre, Shruti Edke, Yashi Jain.
 | Label Studio config | [`label_studio/labeling_config.xml`](label_studio/labeling_config.xml) |
 | Tasks (30 records) | [`label_studio/tasks.json`](label_studio/tasks.json) |
 | Reference labels (hidden from annotators) | [`label_studio/reference.csv`](label_studio/reference.csv) |
-| Exported annotations | [`export/label_studio_export.json`](export/label_studio_export.json) |
+| Project instructions (shown in Label Studio) | [`label_studio/instructions.html`](label_studio/instructions.html) |
+| Exported annotations, main round (one file per annotator) | [`export/per_annotator/`](export/per_annotator/) |
+| Exported annotations, pilot | [`export/pilot/`](export/pilot/) |
 | Quality notebook | [`../notebooks/07_annotation_quality.ipynb`](../notebooks/07_annotation_quality.ipynb) |
 
 ---
@@ -39,6 +41,26 @@ records have no abstract and are judged from the title (rule R4).
 Annotators do **not** see the model's prediction, the historical decision, authors, journal
 or year. The original review also screened blind to authors and journals.
 
+### 2.1 Context, bias and responsibility
+
+| What | Shown? | Why |
+|---|---|---|
+| Title and abstract | Shown | The only evidence the original title/abstract screeners had |
+| Eligibility criteria, decision rules, examples | Shown (collapsible panel above each task) | Annotators can check the rules without leaving the task |
+| Baseline model's prediction | Hidden | Avoids anchoring on the model. This deliverable measures human-only judgements; model-assisted annotation is a separate, optional condition |
+| Historical screening decision | Hidden (`reference.csv`, opened only by the analysis) | Avoids copying the label we compare against |
+| Authors, journal, year | Hidden | Avoids prestige and recency bias, as in the original review |
+| Probability band of the record | Hidden, and task order shuffled | Avoids expecting "easy" or "hard" items in blocks |
+| Teammates' answers | Hidden until all three have submitted (R7) | Keeps the judgements independent, which agreement measures assume |
+
+**Privacy.** The papers are published research, so there is no personal data in the items. The
+annotators' own data is protected: Label Studio exports identify annotators by numeric ID,
+optional aliases (A1–A3) are used in the analysis, and leftover drafts, which contain account
+emails, are removed from the exports before they are committed to the public repository.
+
+**Worker safety.** There is no harmful or distressing content. A session takes 30 to 45 minutes,
+with a suggested break halfway.
+
 ## 3. Sample
 
 30 records from the **training split** of the course dataset (60/20/20, seed 42). The test set
@@ -55,6 +77,23 @@ includes (17 %, close to the dataset's 19 %). The task order in Label Studio is 
 
 **Overlap:** every record is annotated independently by all **3 team members**, which gives
 3 judgements per item (the course asks for 3 to 5).
+
+### 3.1 Who annotates
+
+The three team members (Raj Dumbre, Shruti Edke, Yashi Jain).
+
+- **Expertise needed:** reading scientific abstracts in English, and enough methods knowledge
+  to tell an experiment from a review, survey or opinion piece (C4). Clinical expertise is not
+  needed, because the criteria are about who is targeted, what kind of intervention it is and
+  what the study design is, not about medical content.
+- **Training:** reading this specification once, then the 5-task pilot with a group discussion
+  (section 11). The guideline panel in the interface repeats the rules during annotation.
+- **Why us:** we know the review question from earlier project work, and the course setting
+  makes outside annotators unrealistic. The drawback is that we wrote the rules ourselves, so
+  agreement is probably higher than with outside screeners (section 12).
+- **Escalation:** cases the rules cannot settle are marked *Unsure* with a note. They are
+  handled by aggregation and, if the team chooses, discussed after everyone has finished
+  (section 10).
 
 ## 4. Labels
 
@@ -229,9 +268,12 @@ annotation.
   - **reliability-weighted vote**: votes weighted by each annotator's gold-item log-odds;
   - **any-include rule**: include if at least one annotator says include or unsure. This is the
     liberal rule often used at title/abstract stage, and it maximises recall.
-- **Disagreement resolution:** items marked *needs discussion* are discussed by the team after
-  all annotation is finished. The agreed decision is recorded in
+- **Disagreement resolution:** items marked *needs discussion* (a tie or an *Unsure* majority)
+  are resolved by the **any-include rule**, in line with R2: at title/abstract stage a wrongly
+  excluded paper is lost for good. Optionally, the team can review these items after all
+  annotation is finished and record an agreed decision in
   [`export/adjudication.csv`](export/adjudication.csv) (written by the notebook as a template).
+  An agreed decision overrides the rule.
 
 ## 11. Pilot and refinement log
 
@@ -266,3 +308,19 @@ Problems already found and fixed during design, before any annotation:
   criteria. Our rules are reconstructed from the published paper, so systematic differences
   (e.g. on feedback interventions) are expected.
 - Only 4 gold items, so gold accuracy moves in steps of 25 %.
+
+## 13. Mapping to the course's Annotation Design Canvas (Lab 06)
+
+| Canvas box | Where it is covered |
+|---|---|
+| 01 Application goal & human contribution | Section 1 |
+| 02 Target concept & draft definition | Sections 1 and 5 (criteria C1–C4) |
+| 03 Annotation unit | Section 2 |
+| 04 Response schema | Section 4 |
+| 05 Difficult & exceptional cases | Section 6 (R3, R4, R6, R8–R10) and the difficult cases in section 7 |
+| 06 Example archetypes | Section 7 (typical, counterexample, borderline) |
+| 07 Who should annotate? | Section 3.1 |
+| 08 Instructions & decision path | Section 6 (criteria in R9 order, then R1–R3) and [`label_studio/instructions.html`](label_studio/instructions.html) |
+| 09 Context, bias & responsibility | Section 2.1 |
+| 10 Annotator's interface | Section 8 and [`label_studio/labeling_config.xml`](label_studio/labeling_config.xml) |
+| 11 Pilot plan & what to test | Section 11 |

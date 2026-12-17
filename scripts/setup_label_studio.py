@@ -13,29 +13,7 @@ LS_DIR = ROOT / "annotation" / "label_studio"
 EXPORT = ROOT / "annotation" / "export" / "label_studio_export.json"
 
 TITLE = "Research Scout T/A screening (D2)"
-INSTRUCTIONS = """
-<h3>Title/abstract screening: nudges for healthcare professionals</h3>
-<p>Decide for each paper whether it should go on to full-text reading.
-Read <b>annotation/annotation_specification.md</b> once before you start.
-The rules are also in the collapsible panel above each paper.</p>
-<ul>
-<li><b>Include</b> if none of C1-C4 is clearly violated (C1 healthcare professionals,
-C2 nudge, C3 evidence/guidelines, C4 experiment).</li>
-<li><b>Exclude</b> if one is clearly violated, and pick it as the reason.</li>
-<li><b>Unsure</b> if you cannot tell and it matters, and write why in the note.</li>
-</ul>
-<p>Added after the pilot (criteria unchanged):</p>
-<ul>
-<li><b>R8</b> Software, IT or display changes are a nudge only if they steer towards a specific
-evidence-based action at the moment of decision. General system improvements are not.</li>
-<li><b>R9</b> If several criteria fail, the reason is the first clear failure in the order
-Off-topic, C1, C2, C3, C4.</li>
-<li><b>R10</b> If the title and abstract do not match, decide from the title when they describe
-different papers and from the abstract otherwise. Note the mismatch and lower your confidence.</li>
-</ul>
-<p>Work alone. Do not discuss items with your teammates until everyone has
-submitted all 30. Do not look papers up online.</p>
-"""
+INSTRUCTIONS = (LS_DIR / "instructions.html").read_text(encoding="utf-8")
 
 
 def session(url: str, token: str) -> requests.Session:
