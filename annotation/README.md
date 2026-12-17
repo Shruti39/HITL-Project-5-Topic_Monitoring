@@ -9,7 +9,8 @@ This folder holds everything for the Human Annotation and Quality Evaluation del
 | [`label_studio/tasks.json`](label_studio/tasks.json) | The 30 tasks to import (title and abstract only) |
 | [`label_studio/pilot_tasks.json`](label_studio/pilot_tasks.json) | 5 other training records for the pilot |
 | [`label_studio/reference.csv`](label_studio/reference.csv) | Historical decisions, model band and gold flags. **Annotators must not open this before they finish.** |
-| `export/label_studio_export.json` | The raw JSON export of the project, which you commit after annotating |
+| `export/per_annotator/<name>.json` | Raw JSON export of each annotator's main project (30 tasks), committed after annotating |
+| `export/pilot/<name>.json` | Raw JSON export of each annotator's pilot project (5 tasks). Kept out of `per_annotator/` so the analysis ignores it |
 | `export/aggregated_labels.csv`, `export/adjudication.csv`, `export/final_labels.csv` | Written by the notebook |
 | [`../notebooks/07_annotation_quality.ipynb`](../notebooks/07_annotation_quality.ipynb) | Quality evaluation notebook |
 | [`../scripts/setup_label_studio.py`](../scripts/setup_label_studio.py) | Creates the project and downloads the export through the API |
@@ -73,18 +74,28 @@ The pilot records are not part of the evaluated sample.
 
 ## 5. Export
 
-**One shared instance** (the usual case):
+**Separate instances** (what we did: each annotator ran their own Label Studio):
 
 ```bash
-python scripts/setup_label_studio.py export --project <main project id>
-# -> annotation/export/label_studio_export.json
+python scripts/setup_label_studio.py export --project <main project id> \
+       --out annotation/export/per_annotator/<name>.json
+python scripts/setup_label_studio.py export --project <pilot project id> \
+       --out annotation/export/pilot/<name>.json
 ```
 
-Or in the UI: *Project → Export → JSON* (the raw format, **not** JSON-MIN or CSV). Save the file
-as `annotation/export/label_studio_export.json`.
+Or in the UI: *Project → Export → JSON* (the raw format, **not** JSON-MIN or CSV), saved under
+the same names. The notebook merges all files in `per_annotator/` automatically. Pilot exports go
+in `pilot/` so they are not analysed with the main round.
 
-**Separate instances:** each person exports their own project as JSON into
-`annotation/export/per_annotator/<name>.json`. The notebook merges them automatically.
+**Before committing:** Label Studio exports can contain leftover drafts with the account's email
+address. Clear them, because the repository is public:
+
+```bash
+python -c "import json,sys; p=sys.argv[1]; d=json.load(open(p)); [t.update(drafts=[]) for t in d]; json.dump(d,open(p,'w'),indent=2,ensure_ascii=False)" annotation/export/per_annotator/<name>.json
+```
+
+**One shared instance** (alternative): run the export without `--out`. It writes
+`annotation/export/label_studio_export.json`, which the notebook also reads.
 
 **Annotator names (optional):** Label Studio exports numeric user ids. To show aliases instead,
 create `annotation/annotators.csv`. Use aliases, not emails, because the repo is shared.
