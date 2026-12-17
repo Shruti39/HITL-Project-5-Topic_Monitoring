@@ -1,0 +1,480 @@
+[
+  {
+    "id": 1,
+    "annotations": [
+      {
+        "id": 1,
+        "completed_by": 1,
+        "result": [
+          {
+            "value": {
+              "rating": 3
+            },
+            "id": "HTGG8qVFWi",
+            "from_name": "confidence",
+            "to_name": "abstract",
+            "type": "rating",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "choices": [
+                "Include"
+              ]
+            },
+            "id": "xEI55HRHHJ",
+            "from_name": "decision",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "text": [
+                "System changes in practice software (patient identification, automated risk calculation, reporting) implemented in GP practices, where the screening rate is 4.7% to 53.5%, before and after. Counts as decision support, but the abstract does not say how the providers were prompted, so C2 is borderline."
+              ]
+            },
+            "id": "s36KK2lA3c",
+            "from_name": "notes",
+            "to_name": "abstract",
+            "type": "textarea",
+            "origin": "manual"
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-12-02T13:51:41.548194Z",
+        "updated_at": "2026-12-02T13:51:41.548203Z",
+        "draft_created_at": "2026-12-02T13:47:52.772021Z",
+        "lead_time": 992.265,
+        "prediction": {},
+        "result_count": 3,
+        "unique_id": "3a31d105-9baa-47ec-9eef-5e55941c90e5",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 1,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "record_id": 1735,
+      "title": "The Bold Promise Project: a system change in primary care to support cardiovascular risk screening",
+      "abstract": "AIMS: To develop a series of system changes in primary care to facilitate cardiovascular risk screening of all eligible patients identified according to the current New Zealand Cardiovascular Guidelines (NZGG), and to provide the ability to measure and track clinical management of high risk patients. METHODS: Several system changes were developed within primary care practice management software to identify the patient cohort eligible for cardiovascular risk screening, to calculate cardiovascular disease risk (CVR), and to extract the data for reporting on screening outcomes and clinical management indicators in high risk patients. Following a baseline audit, the system changes were piloted over 12 months in three general practices with a combined enrolled patient population of 30,963. RESULTS: A total of 6570 NZGG eligible patients were identified\";\" 20.1% of these were Maori and 19.7% were Pacific people (mostly of Samoan, Tongan, Niuean, or Cook Islands origin). Over 12 months, screening rates for cardiovascular risk assessment increased from 4.7% to 53.5% for the cohort. Of the 3516 patients screened, 482 (13.7%) had established cardiovascular disease. A further 230 (6.5%) had diabetes without CVD and 646 (18.4%) had a 5-year CVD risk of > or = to 15% Management data was available in 232 (48.1%) of those with CVD, 74%, 65%, and 79% were on aspirin, statins, and blood pressure-lowering medication, respectively. Fifty-five percent exceeded the low density lipoprotein (LDL) target of 2.5 mmol/L, 62% had a systolic blood pressure (BP) above the target of 130 mmHg, 18% were still smoking, and only 9% met all clinical targets recommended in the guideline. Of 646 with a 5-year CVD risk > or = to 15%, management data was available in 347 (53.7%). Only 34% were prescribed aspirin, 40% were prescribed statins, and 57% were on blood pressure lowering medication. Forty percent of this group had a systolic BP >140 mmHg, 36% an LDL >3.5 mmol/L, with only 7% of patients meeting all the guideline clinical targets. CONCLUSIONS: The system changes comprising this intervention have dramatically increased cardiovascular risk assessment rates in a primary care setting, and will facilitate appropriate targeting of intensive cardiovascular prevention measures to close the treatment gap observed.",
+      "title_only": false,
+      "title_only_note": ""
+    },
+    "meta": {},
+    "created_at": "2026-12-02T12:45:14.018953Z",
+    "updated_at": "2026-12-02T13:51:41.569298Z",
+    "allow_skip": true,
+    "inner_id": 1,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  },
+  {
+    "id": 2,
+    "annotations": [
+      {
+        "id": 2,
+        "completed_by": 1,
+        "result": [
+          {
+            "value": {
+              "choices": [
+                "Exclude"
+              ]
+            },
+            "id": "9ANcU32Eqj",
+            "from_name": "decision",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "choices": [
+                "Not on healthcare professionals"
+              ]
+            },
+            "id": "1zhLKzKNx6",
+            "from_name": "exclusion_reason",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "rating": 5
+            },
+            "id": "-bnO912Bam",
+            "from_name": "confidence",
+            "to_name": "abstract",
+            "type": "rating",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "text": [
+                "Criterion 1 is voilated"
+              ]
+            },
+            "id": "Cf-XtT54io",
+            "from_name": "notes",
+            "to_name": "abstract",
+            "type": "textarea",
+            "origin": "manual"
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-12-17T14:16:24.667810Z",
+        "updated_at": "2026-12-17T14:23:31.203617Z",
+        "draft_created_at": "2026-12-02T13:52:06.844364Z",
+        "lead_time": 40.395999999999994,
+        "prediction": {},
+        "result_count": 4,
+        "unique_id": "d6bf1bfc-0637-4469-a967-c99cc1f71e56",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 2,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "record_id": 882,
+      "title": "Health information, behavior change, and decision support for patients with type 2 diabetes: development of a tailored, preference-sensitive health communication application",
+      "abstract": "PURPOSE: Patient involvement in diabetes treatment such as shared decision-making and patient self-management has significant effects on clinical parameters. As a prerequisite for active involvement, patients need to be informed in an adequate and preference-sensitive way. Interactive Health Communication Applications (IHCAs) that combine web-based health information for patients with additional support offer the opportunity to reach great numbers of patients at low cost and provide them with high-quality information and support at the time, place, and learning speed they prefer. Still, web-based interventions often suffer from high attrition. Tailoring the intervention to patients' needs and preferences might reduce attrition and should thereby increase effectiveness. The purpose of this study was to develop a tailored IHCA offering evidence-based, preference-sensitive content and treatment decision support to patients with type 2 diabetes. The content was developed based on a needs assessment and two evidence-based treatment guidelines. The delivery format is a dialogue-based, tunneled design tailoring the content and tone of the dialogue to relevant patient characteristics (health literacy, attitudes toward self-care, and psychological barriers to insulin treatment). Both content and tailoring were revised by an interdisciplinary advisory committee. CONCLUSION: The World Wide Web holds great potential for patient information and self-management interventions. With the development and evaluation of a tailored IHCA, we complement face-to-face consultations of patients with their health care practitioners and make them more efficient and satisfying for both sides. Effects of the application are currently being tested within a randomized controlled trial.",
+      "title_only": false,
+      "title_only_note": ""
+    },
+    "meta": {},
+    "created_at": "2026-12-02T12:45:14.018990Z",
+    "updated_at": "2026-12-17T14:23:31.221519Z",
+    "allow_skip": true,
+    "inner_id": 2,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  },
+  {
+    "id": 3,
+    "annotations": [
+      {
+        "id": 3,
+        "completed_by": 1,
+        "result": [
+          {
+            "value": {
+              "choices": [
+                "Exclude"
+              ]
+            },
+            "id": "5uoohN-CpK",
+            "from_name": "decision",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "choices": [
+                "Off-topic"
+              ]
+            },
+            "id": "AMBVRpy3BE",
+            "from_name": "exclusion_reason",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "rating": 4
+            },
+            "id": "mr49AF52y-",
+            "from_name": "confidence",
+            "to_name": "abstract",
+            "type": "rating",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "text": [
+                "R10: title/abstract mismatch. The abstract is a historical anecdote (Nightingale/Farr mortality statistics), not a summary of the paper. "
+              ]
+            },
+            "id": "KhuM_Fd2Gw",
+            "from_name": "notes",
+            "to_name": "abstract",
+            "type": "textarea",
+            "origin": "manual"
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-12-17T14:24:06.398412Z",
+        "updated_at": "2026-12-17T14:24:06.398422Z",
+        "draft_created_at": "2026-12-02T13:52:07.711054Z",
+        "lead_time": 34.927,
+        "prediction": {},
+        "result_count": 4,
+        "unique_id": "fe9522e2-731b-4513-bf30-a5b504ef9c22",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 3,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "record_id": 166,
+      "title": "An Evidence-Based Guide to Writing Grant Proposals for Clinical Research",
+      "abstract": "In 1863, Florence Nightingale argued that London hospitals were dangerous, especially compared with provincial facilities. She bolstered this contention with statistics published in William Fair's Registrar-General report, which claimed that 24 London hospitals had mortality rates exceeding 90%, whereas rural hospitals had an average mortality rate of 13%. Farr had calculated mortality rates by dividing the total number of patients who died throughout the year by the number of inpatients on a single day. When calculated as the annual number of deaths divided by the total number of inpatients during the year, the mortality rate of London hospitals was 10%. A raucous debate erupted in the London medical press over how best to calculate hospital mortality rates. Critics claimed that Farr had not adjusted for differences in severity of illness between urban and rural hospitals and that his figures would mislead the public. Farr and Nightingale, in turn, criticized the poor quality of hospital data. This story reinforces the need to understand the methodologic derivation of statistics intended to compare provider quality.",
+      "title_only": false,
+      "title_only_note": ""
+    },
+    "meta": {},
+    "created_at": "2026-12-02T12:45:14.019013Z",
+    "updated_at": "2026-12-17T14:24:06.411092Z",
+    "allow_skip": true,
+    "inner_id": 3,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  },
+  {
+    "id": 4,
+    "annotations": [
+      {
+        "id": 4,
+        "completed_by": 1,
+        "result": [
+          {
+            "value": {
+              "choices": [
+                "Exclude"
+              ]
+            },
+            "id": "pJVG2lQBXM",
+            "from_name": "decision",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "choices": [
+                "Not on evidence/guidelines or behaviour"
+              ]
+            },
+            "id": "kBCZ_HJomi",
+            "from_name": "exclusion_reason",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "rating": 3
+            },
+            "id": "pn9KNVUq8_",
+            "from_name": "confidence",
+            "to_name": "abstract",
+            "type": "rating",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "text": [
+                "C1 passes (physicians). C2 unclear: a display change could be 'reframed information,' but it isn't steering towards any action. C3 fails: the outcome is data interpretation and speed only. No guideline or evidence-based behaviour measured."
+              ]
+            },
+            "id": "NDuPqjA6UR",
+            "from_name": "notes",
+            "to_name": "abstract",
+            "type": "textarea",
+            "origin": "manual"
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-12-17T14:26:17.020264Z",
+        "updated_at": "2026-12-17T14:26:17.020277Z",
+        "draft_created_at": "2026-12-02T13:52:08.427637Z",
+        "lead_time": 129.55700000000002,
+        "prediction": {},
+        "result_count": 4,
+        "unique_id": "cb4f80a9-eba2-4afa-ab21-fcc2bc2a5af5",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 4,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "record_id": 1750,
+      "title": "The design and evaluation of a graphical display for laboratory data",
+      "abstract": "Objective Advances in healthcare information technology have provided opportunities to present data in new, more effective ways. In this study, we designed a laboratory display that features small, data-dense graphics called sparklines, which have recently been promoted as effective representations of medical data but have not been well studied. The effect of this novel display on physicians' interpretation of data was investigated.  Design Twelve physicians talked aloud as they assessed laboratory data from four patients in a pediatric intensive care unit with the graph display and with a conventional table display.  Measurements Verbalizations were coded based on the abnormal values and trends identified for each lab variable. The correspondence of interpretations of variables in each display was evaluated, and patterns were investigated across participants. Assessment time was also analyzed.  Results Physicians completed assessments significantly faster with the graphical display (3.6 min vs 4.4 min, p=0.042). When compared across displays, 37% of interpretations did not match. Graphs were more useful when the visual cues in tables did not provide trend information, while slightly abnormal values were easier to identify with tables.  Conclusions Data presentation format can affect how physicians interpret laboratory data. Graphic displays have several advantages over numeric displays but are not always optimal. User, task and data characteristics should be considered when designing information displays.",
+      "title_only": false,
+      "title_only_note": ""
+    },
+    "meta": {},
+    "created_at": "2026-12-02T12:45:14.019035Z",
+    "updated_at": "2026-12-17T14:26:17.035731Z",
+    "allow_skip": true,
+    "inner_id": 4,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  },
+  {
+    "id": 5,
+    "annotations": [
+      {
+        "id": 5,
+        "completed_by": 1,
+        "result": [
+          {
+            "value": {
+              "choices": [
+                "Exclude"
+              ]
+            },
+            "id": "w4gllOEMHc",
+            "from_name": "decision",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "choices": [
+                "Not a nudge"
+              ]
+            },
+            "id": "pG14IqNGRe",
+            "from_name": "exclusion_reason",
+            "to_name": "abstract",
+            "type": "choices",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "rating": 4
+            },
+            "id": "CaLJAle57y",
+            "from_name": "confidence",
+            "to_name": "abstract",
+            "type": "rating",
+            "origin": "manual"
+          },
+          {
+            "value": {
+              "text": [
+                "Driving simulator is just an assessment tool, not a nudge. Also it's a review/consensus paper, not an experiment."
+              ]
+            },
+            "id": "DHoXzLU0GH",
+            "from_name": "notes",
+            "to_name": "abstract",
+            "type": "textarea",
+            "origin": "manual"
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-12-17T14:27:47.022541Z",
+        "updated_at": "2026-12-17T14:27:47.022552Z",
+        "draft_created_at": "2026-12-02T13:52:09.009970Z",
+        "lead_time": 52.153,
+        "prediction": {},
+        "result_count": 4,
+        "unique_id": "6ea43d8b-6a88-4526-9408-f87c5787e09e",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 5,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "record_id": 571,
+      "title": "Driving simulators for occupational therapy screening, assessment, and intervention",
+      "abstract": "Simulation technology provides safe, objective, and repeatable performance measures pertaining to operational (e.g., avoiding a collision) or tactical (e.g., lane maintenance) driver behaviors. Many occupational therapy researchers and others are using driving simulators to test a variety of applications across diverse populations. A growing body of literature provides support for associations between simulated driving and actual on-road driving. One limitation of simulator technology is the occurrence of simulator sickness, but management strategies exist to curtail or mitigate its onset. Based on the literature review and a consensus process, five consensus statements are presented to support the use of driving simulation technology among occupational therapy practitioners. The evidence suggests that by using driving simulators occupational therapy practitioners may detect underlying impairments in driving performance, identify driving errors in at-risk drivers\"; differentiate between driving performance of impaired and healthy controls groups; show driving errors with absolute and relative validity compared to on-road studies; and mitigate the onset of simulator sickness. Much progress has been made among occupational therapy researchers and practitioners in the use of driving simulation technology;\" however, empirical support is needed to further justify the use of driving simulators in clinical practice settings as a valid, reliable, clinical useful, and cost effective tool for driving assessment and intervention.",
+      "title_only": false,
+      "title_only_note": ""
+    },
+    "meta": {},
+    "created_at": "2026-12-02T12:45:14.019056Z",
+    "updated_at": "2026-12-17T14:27:47.035548Z",
+    "allow_skip": true,
+    "inner_id": 5,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  }
+]
