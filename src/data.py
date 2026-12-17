@@ -38,16 +38,14 @@ from sklearn.model_selection import train_test_split
 
 SEED = 42
 
-# --- Paths (relative to the project root) ---------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SYNERGY_CSV = PROJECT_ROOT / "data" / "synergy" / "Nagtegaal_2019.csv"
 FULL_CSV = PROJECT_ROOT / "data" / "full" / "Nagtegaal_2019.csv"
 
-# --- Verified SHA-256 checksums (recorded in README.md §I) -----------------
+# Verified SHA-256 checksums (recorded in README.md).
 SYNERGY_SHA256 = "9f4b4f6b09ede8a2e3290ba9bef3ec7a606da7d7db487de32b2ba7dfb0697b02"
 FULL_SHA256 = "abfbdb973aa125f26ce872a5193c931d0690f7fe2e1fb75551de9c0acecd200f"
 
-# --- Column names -----------------------------------------------------------
 LABEL_COL = "label_abstract_screening"   # target (T/A screening stage, R8)
 INCLUDED_COL = "label_included"          # final inclusion (context only)
 

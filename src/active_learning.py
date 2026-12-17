@@ -181,14 +181,12 @@ def run_screening_simulation(
     pos_idx = np.where(labels == 1)[0]
     neg_idx = np.where(labels == 0)[0]
 
-    # --- seeds: n_start random positives + n_start random negatives --------
     seed_pos = rng.choice(pos_idx, size=min(n_start, len(pos_idx)), replace=False)
     seed_neg = rng.choice(neg_idx, size=min(n_start, len(neg_idx)), replace=False)
     query_order: list[int] = list(np.concatenate([seed_pos, seed_neg]).tolist())
     labeled = set(query_order)
     found = int(labels[np.array(query_order)].sum())
 
-    # --- fixed label-free feature space -------------------------------------
     vectorizer = _make_vectorizer()
     X_all = vectorizer.fit_transform(df[text_col].fillna(""))
     if eval_df is not None:
@@ -239,7 +237,6 @@ def run_screening_simulation(
     record(model, {"round": len(query_order), "record_id": None,
                    "tag": "seeds", "p_at_query": None, "true_label": None})
 
-    # --- main loop ------------------------------------------------------------
     round_no = 0
     while len(query_order) < n:
         round_no += 1
